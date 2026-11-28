@@ -35,8 +35,12 @@
       "sha": "a879bc9e07bcfb4e"
     },
     "view-lilu": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-28 16:10:41",
+      "error": "",
+      "note": "",
+      "sha": "0c46a0035bdfec56"
     },
     "rebuttal": {
       "status": "대기",
@@ -80,6 +84,7 @@
     "2026-11-28 15:59:58 done context",
     "2026-11-28 16:00:25 put factsheet",
     "2026-11-28 16:00:25 done factsheet",
-    "2026-11-28 16:09:21 done view-munger"
+    "2026-11-28 16:09:21 done view-munger",
+    "2026-11-28 16:10:41 done view-lilu"
   ]
 }
