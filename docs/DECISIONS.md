@@ -33,7 +33,8 @@
 | D-027 | 사용자 정책 조항 선택 · 2026-11-29 | 주식 부분 벤치마크의 기준 비중을 한국 50%, 미국 50%로 정한다. | D-026의 국가별 혼합 비율에 대한 사용자 선택 “절반씩하자”. 구체적인 대표지수는 미정이다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-028 | 사용자 정책 조항 선택 · 2026-11-29 | 주식 부분의 성과를 KOSPI 200 50%와 S&P 500 50%의 혼합 벤치마크로 평가한다. | D-027의 한국·미국 동일 비중에 사용할 대표지수를 사용자가 선택했다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-029 | 사용자 정책 초안 선택 · 2026-11-29 | 전체 포트폴리오의 성과 벤치마크 초안은 한국 주식·미국 주식·한국 채권·미국 채권 각 25%로 구성한다. | D-025의 전체 비교 기준을 구체화한다. 주식 지수는 D-028을 적용하며 양국 채권 대표지수와 실제 보유 목표 비중은 별도로 정한다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
-| D-030 | 사용자 정책 초안 선택 · 2026-11-29 | 전체 성과 벤치마크의 채권 부분은 한국 중단기 국채 25%, 미국 중단기 국채 25%로 구성한다. | D-029에서 정한 국가별 비중에 대해 사용자가 “둘다 중단기 국채로 정하자”라고 선택했다. 구체적인 만기 범위와 대표지수는 미정이다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
+| D-030 | 사용자 정책 초안 선택 · 2026-11-29 | 전체 성과 벤치마크의 채권 부분은 한국 중단기 국채 25%, 미국 중단기 국채 25%로 구성한다. | D-029에서 정한 국가별 비중에 대해 사용자가 “둘다 중단기 국채로 정하자”라고 선택했다. 구체적인 만기 범위와 대표지수는 미정이다. SUPERSEDED by D-031. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
+| D-031 | 사용자 정책 초안 선택 · 2026-11-29 | 전체 벤치마크에서 한국 10년 국고채와 미국 국채 ETF IEF(7~10년)를 각각 25% 사용한다. | 사용자 선택 “IEF와 한국10년채로 하자”에 따라 D-030의 중단기 국채 분류를 대체한다. 한국 측 계산용 총수익 시계열은 후속 지정한다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 
 ## 기록 변경 규칙
 
