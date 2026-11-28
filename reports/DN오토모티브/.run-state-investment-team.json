@@ -27,8 +27,12 @@
       "sha": "59b28e0a4771f0ca"
     },
     "view-buffett": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-28 16:10:20",
+      "error": "",
+      "note": "",
+      "sha": "88c26baec7e4ad6a"
     },
     "view-munger": {
       "status": "끝남",
@@ -85,6 +89,7 @@
     "2026-11-28 16:00:25 put factsheet",
     "2026-11-28 16:00:26 done factsheet",
     "2026-11-28 16:09:44 done view-duan",
-    "2026-11-28 16:09:45 done view-munger"
+    "2026-11-28 16:09:45 done view-munger",
+    "2026-11-28 16:10:20 done view-buffett"
   ]
 }
