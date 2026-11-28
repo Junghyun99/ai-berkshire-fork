@@ -1,0 +1,17 @@
+symbol,date,open,close,source
+SPY,2026-10-29,768.79,769.36,https://stockanalysis.com/etf/spy/history/
+SPY,2026-11-04,762.99,766.81,https://stockanalysis.com/etf/spy/history/
+SPY,2026-11-02,759.45,752.10,https://stockanalysis.com/etf/spy/history/
+SPY,2026-11-06,734.82,735.29,https://stockanalysis.com/etf/spy/history/
+SPY,2026-11-05,765.47,733.00,https://stockanalysis.com/etf/spy/history/
+SPY,2026-11-11,756.80,759.81,https://stockanalysis.com/etf/spy/history/
+SPY,2026-11-09,741.95,752.69,https://stockanalysis.com/etf/spy/history/
+SPY,2026-11-13,760.07,754.37,https://stockanalysis.com/etf/spy/history/
+069500,2026-10-29,95610.00,94465.00,https://stockanalysis.com/quote/krx/069500/history/
+069500,2026-11-04,91660.00,89715.00,https://stockanalysis.com/quote/krx/069500/history/
+069500,2026-11-23,74200.00,73770.00,https://stockanalysis.com/quote/krx/069500/history/
+069500,2026-11-27,73620.00,76705.00,https://stockanalysis.com/quote/krx/069500/history/
+1306,2026-11-02,414.10,413.00,https://stockanalysis.com/quote/tyo/1306/history/
+1306,2026-11-09,396.60,402.10,https://stockanalysis.com/quote/tyo/1306/history/
+0050,2026-11-02,103.40,104.10,https://stockanalysis.com/quote/tpe/0050/history/
+0050,2026-11-06,89.95,92.50,https://stockanalysis.com/quote/tpe/0050/history/
