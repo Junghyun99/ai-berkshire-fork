@@ -29,6 +29,7 @@
 | D-023 | 사용자 정책 조항 선택 · 2026-11-29 | 전략 비교에서 하방 위험을 중시해 Sortino를 우선하고 Sharpe를 보조로 본다. | D-002의 지표 우선순위를 확정. 사용자 답변 “하방 위험을 중시한다”. 최소허용수익률은 미정이며 최대낙폭은 D-022에 따라 재검토한다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-024 | 사용자 정책 조항 선택 · 2026-11-29 | Sortino의 최소허용수익률에 원화 단기금리를 적용한다. | D-023에서 남겨둔 하방 기준을 확정. 사용자 답변 “단기금리를 기준으로 한다”. 구체적인 공시 계열과 기간 환산 방식은 평가 설계에서 명시한다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-025 | 사용자 정책 조항 승인 · 2026-11-29 | 전체 포트폴리오와 주식 부분에 각각 벤치마크를 둔다. | D-015의 벤치마크 구조를 확정. 전체는 주식·채권·현금의 사전 기준 배분, 주식 부분은 투자 대상 시장을 대표하는 광범위 지수와 비교한다. 구체적인 지수와 혼합 비율은 미정이다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
+| D-026 | 사용자 정책 조항 선택 · 2026-11-29 | 주식 부분의 벤치마크는 한국·미국 대표 주가지수를 혼합해 구성한다. | D-025의 주식 비교 대상을 구체화했다. 사용자 선택 “한국,미국 혼합으로가자”. 구체적인 지수와 한국·미국 간 비율은 미정이다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 
 ## 기록 변경 규칙
 
