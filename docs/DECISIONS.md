@@ -32,6 +32,7 @@
 | D-026 | 사용자 정책 조항 선택 · 2026-11-29 | 주식 부분의 벤치마크는 한국·미국 대표 주가지수를 혼합해 구성한다. | D-025의 주식 비교 대상을 구체화했다. 사용자 선택 “한국,미국 혼합으로가자”. 구체적인 지수와 한국·미국 간 비율은 미정이다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-027 | 사용자 정책 조항 선택 · 2026-11-29 | 주식 부분 벤치마크의 기준 비중을 한국 50%, 미국 50%로 정한다. | D-026의 국가별 혼합 비율에 대한 사용자 선택 “절반씩하자”. 구체적인 대표지수는 미정이다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-028 | 사용자 정책 조항 선택 · 2026-11-29 | 주식 부분의 성과를 KOSPI 200 50%와 S&P 500 50%의 혼합 벤치마크로 평가한다. | D-027의 한국·미국 동일 비중에 사용할 대표지수를 사용자가 선택했다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
+| D-029 | 사용자 정책 초안 선택 · 2026-11-29 | 전체 포트폴리오의 성과 벤치마크 초안은 한국 주식·미국 주식·한국 채권·미국 채권 각 25%로 구성한다. | D-025의 전체 비교 기준을 구체화한다. 주식 지수는 D-028을 적용하며 양국 채권 대표지수와 실제 보유 목표 비중은 별도로 정한다. | [전략 평가 조항 초안](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 
 ## 기록 변경 규칙
 
