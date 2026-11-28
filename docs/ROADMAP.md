@@ -1,5 +1,9 @@
 # ai-berkshire Roadmap
 
+## Phase 4 방법론 완결 — 2026-11-29
+
+[사후 검증 기준 v1.0](../methodology/fund-management/decision-outcome-review.md)을 확정했다. 이후 작업은 원장에서 재검토 사건이 도래한 판단에 이 기준을 적용하는 것이다. 새 진입 전략 실험은 별도 연구 제안으로 다룬다.
+
 ## 실제 보고서의 위험 중복 — 2026-11-27
 
 [결제망·구독 소프트웨어 비교](../reports/integration/20261127-issuer-overlap/README.md)에서 세 원문과 두 배분안의 집중도를 대조했다. 두 결제사는 관망이며 다음은 같은 시점에 편입 근거가 있는 복수 후보의 조건을 확인하는 작업이다.
