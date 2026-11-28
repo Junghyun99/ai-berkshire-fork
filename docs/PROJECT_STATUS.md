@@ -1,5 +1,9 @@
 # AI Berkshire — Project Status / Work Handoff
 
+## Phase 4 사후 검증 기준 확정 — 2026-11-29
+
+[방법론 v1.0](../methodology/fund-management/decision-outcome-review.md)에 판단별 대조군, 사건별 재검토 시점, 절차·논지·결과의 판정과 유보 기준을 기록했다. Phase 4 방법론 연구를 종결한다. 개별 판단의 장기 성과는 해당 증거가 관측될 때 별도로 평가한다.
+
 ## 주식 비중과 개별주 구성 — 2026-11-27
 
 자산배분 연구로 전체 자산 중 주식 비중을 검토하고, 그 안을 기존 분석 스킬로 선별한 개별주로 구성한다. 특정 종목을 정하기 어렵고 테마 노출이 필요할 때 지수·테마 ETF를 검토한다. 다음 연구는 후보 조합, 비중 배정, 집중도·중복 노출 및 재검토 기준이다. 두 합성 구성의 비중 산술을 검증했다. 실제 목표비중은 미정이다. [연결 사례](../reports/integration/20261127-opinion-allocation/README.md)
