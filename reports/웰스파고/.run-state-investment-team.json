@@ -19,8 +19,12 @@
       "note": ""
     },
     "view-duan": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 01:06:19",
+      "error": "",
+      "note": "",
+      "sha": "ede64363c7eaeef8"
     },
     "view-buffett": {
       "status": "대기",
@@ -75,6 +79,7 @@
     "2026-11-29 00:59:21 put lessons",
     "2026-11-29 00:59:21 done context",
     "2026-11-29 00:59:52 put factsheet",
-    "2026-11-29 00:59:52 done factsheet"
+    "2026-11-29 00:59:52 done factsheet",
+    "2026-11-29 01:06:19 done view-duan"
   ]
 }
