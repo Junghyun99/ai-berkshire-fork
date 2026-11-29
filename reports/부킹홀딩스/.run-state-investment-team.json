@@ -27,8 +27,12 @@
       "sha": "ba24d466186e73f4"
     },
     "view-buffett": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 22:43:28",
+      "error": "",
+      "note": "",
+      "sha": "6558760fbf6997b8"
     },
     "view-munger": {
       "status": "끝남",
@@ -39,8 +43,12 @@
       "sha": "14cc053c65af2525"
     },
     "view-lilu": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 22:43:28",
+      "error": "",
+      "note": "",
+      "sha": "36fc7b7d79f6b0b1"
     },
     "rebuttal": {
       "status": "대기",
@@ -85,6 +93,8 @@
     "2026-11-29 12:54:49 put factsheet",
     "2026-11-29 12:54:49 done factsheet",
     "2026-11-29 13:01:34 done view-munger",
-    "2026-11-29 13:02:25 done view-duan"
+    "2026-11-29 13:02:25 done view-duan",
+    "2026-11-29 22:43:28 done view-buffett",
+    "2026-11-29 22:43:28 done view-lilu"
   ]
 }
