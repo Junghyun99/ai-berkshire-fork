@@ -19,16 +19,24 @@
       "note": ""
     },
     "view-duan": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 12:38:40",
+      "error": "",
+      "note": "",
+      "sha": "d7453074fa47fcb2"
     },
     "view-buffett": {
       "status": "대기",
       "attempts": 0
     },
     "view-munger": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 12:38:41",
+      "error": "",
+      "note": "",
+      "sha": "f7ad821f2972a3f5"
     },
     "view-lilu": {
       "status": "대기",
@@ -75,6 +83,8 @@
     "2026-11-29 07:24:39 put lessons",
     "2026-11-29 07:24:39 done context",
     "2026-11-29 07:25:04 put factsheet",
-    "2026-11-29 07:25:04 done factsheet"
+    "2026-11-29 07:25:04 done factsheet",
+    "2026-11-29 12:38:40 done view-duan",
+    "2026-11-29 12:38:41 done view-munger"
   ]
 }
