@@ -51,8 +51,12 @@
       "sha": "36fc7b7d79f6b0b1"
     },
     "rebuttal": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 22:48:13",
+      "error": "",
+      "note": "",
+      "sha": "f781bcf0dccb79fe"
     },
     "final": {
       "status": "대기",
@@ -95,6 +99,7 @@
     "2026-11-29 13:01:34 done view-munger",
     "2026-11-29 13:02:25 done view-duan",
     "2026-11-29 22:43:28 done view-buffett",
-    "2026-11-29 22:43:28 done view-lilu"
+    "2026-11-29 22:43:28 done view-lilu",
+    "2026-11-29 22:48:13 done rebuttal"
   ]
 }
