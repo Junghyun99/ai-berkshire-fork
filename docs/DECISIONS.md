@@ -53,6 +53,7 @@
 | D-047 | 사용자 정책 초안 선택 · 2026-11-29 | 전략·벤치마크 성과 비교는 TWR을 주기준으로 한다. 실제 납입·인출 기록과 평가액이 있을 때 MWR로 투자자 성과를 보조 평가한다. | 사용자가 두 수익률의 역할을 승인했다. D-046의 원화 총수익 기준에 적용한다. | [전략 평가 조항](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-048 | 사용자 정책 초안 선택 · 2026-11-29 | 주식 부분 벤치마크도 전체 벤치마크와 같은 날 연 1회 KOSPI 200 50%, S&P 500 50%로 복원한다. | 사용자가 D-044의 연간 일정을 D-028의 주식 벤치마크에도 적용하기로 했다. | [전략 평가 조항](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) · #149 |
 | D-049 | 사용자 정책 초안 선택 · 2026-11-29 | 선물·옵션 직접 거래와 신용융자 매수를 투자 제안 후보에서 제외한다. | D-006에서 보류한 두 항목에 대해 사용자가 “둘다 제외하자”로 결정했다. 레버리지 주식 ETF에는 D-040~D-043을 적용한다. | [자산배분 조항](../reports/policies/ai-berkshire-primary/asset-allocation-draft.md) |
+| D-050 | 사용자 정책 초안 선택 · 2026-11-29 | 전체 자산 대비 주식 비중에 고정 목표를 두지 않는다. | D-014에서 남은 목표 비중에 대한 사용자 결정이다. D-032~D-034의 30~70% 범위와 예외 절차를 적용하며, D-029의 주식 50%는 성과 비교 기준이다. | [자산배분 조항](../reports/policies/ai-berkshire-primary/asset-allocation-draft.md) · #150 |
 
 ## 기록 변경 규칙
 
