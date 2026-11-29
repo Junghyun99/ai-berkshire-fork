@@ -1,0 +1,81 @@
+{
+  "company": "골드만삭스",
+  "ticker": "GS",
+  "skill": "investment-team",
+  "started": "2026-11-29 01:21:27",
+  "steps": {
+    "context": {
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 01:21:28",
+      "error": "",
+      "note": ""
+    },
+    "factsheet": {
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 01:22:03",
+      "error": "",
+      "note": ""
+    },
+    "view-duan": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-buffett": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-munger": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-lilu": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "rebuttal": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "final": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "plan": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "readme": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "check": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "ledger": {
+      "status": "대기",
+      "attempts": 0
+    }
+  },
+  "blobs": {
+    "lessons": {
+      "saved": "2026-11-29 01:21:40",
+      "text": "# 골드만삭스 과거 판단·교훈\n## show\n`decision_ledger.py show GS` 는 이름이 같은 한국 GS(078930.KS, 2026-11-21 관망) 기록을 돌려줬다 — 골드만삭스(GS, NYSE)와 다른 회사이므로 쓰지 않는다. 골드만삭스의 과거 판단 기록은 없다(데이터 없음).\n## lessons\nNO_DATA: 조건에 맞는 교훈이 없습니다(해당 교훈 없음).\n"
+    },
+    "factsheet": {
+      "saved": "2026-11-29 01:22:03",
+      "text": "# 팩트시트: The Goldman Sachs Group, Inc. (GS)\n\n생성: 2026-11-29 01:21 — **현재 시점 스냅샷**(과거 시점 분석에는 쓰지 말 것) · 주가 통화 USD · 재무 통화 USD\n\n## 시세·밸류에이션\n| 항목 | 값 | 출처 | 기준일 |\n|---|---|---|---|\n| 현재가 | 812.87 USD | Yahoo chart | 2026-11-27 |\n| 52주 최고 | 1,153.99 USD | Yahoo chart | 2026-11-27 |\n| 52주 최저 | 772.74 USD | Yahoo chart | 2026-11-27 |\n| 발행주식수 | 288,604,588주 | Yahoo timeseries | 2026-09-30 |\n| 시가총액 | 237.56B USD | Yahoo timeseries | 2026-11-23 |\n| PER(TTM) | 11.37배 | Yahoo timeseries | 2026-11-20 |\n| PBR | 2.07배 | Yahoo timeseries | 2026-11-20 |\n\n## 연간 재무 (재무 통화 USD, 출처 Yahoo timeseries)\n| 회계연도 | 매출 | 영업이익 | 지배순이익 | 희석EPS | 자본 | 영업CF | CapEx | FCF | 영업이익률 | 순이익률 | ROE | 영업CF/순이익 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 2023-12-31 | 46.25B USD | 데이터 없음 | 7.91B USD | 22.87 USD | 116.91B USD | -12.59B USD | -2.32B USD | -14.90B USD | 데이터 없음 | 17.1% | 6.8% | -1.59 |\n| 2024-12-31 | 53.51B USD | 데이터 없음 | 13.53B USD | 40.54 USD | 122.00B USD | -13.21B USD | -2.09B USD | -15.30B USD | 데이터 없음 | 25.3% | 11.1% | -0.98 |\n| 2025-12-31 | 58.28B USD | 데이터 없음 | 16.30B USD | 51.32 USD | 124.97B USD | -45.15B USD | -2.06B USD | -47.22B USD | 데이터 없음 | 28.0% | 13.0% | -2.77 |\n\n## 교차 검증 (기준 = 1차 출처, ≤1% ✅ / 1~5% ⚠️ / >5% ❌)\n| 항목 | 기간 | 기준(출처) | 비교(출처) | 편차 | 판정 |\n|---|---|---|---|---|---|\n| 시가총액 검산(주가×주식수) | 2026-11-27 | 237.56B USD (Yahoo 시총) | 234.60B USD (주가×발행주식수) | 1.25% | ⚠️ |\n| 매출 | 2025-12-31 | 데이터 없음 (SEC EDGAR) | 58.28B USD (Yahoo) | - | 비교 불가 |\n| 영업이익 | 2025-12-31 | 데이터 없음 (SEC EDGAR) | 데이터 없음 (Yahoo) | - | 비교 불가 |\n| 지배순이익 | 2025-12-31 | 17.18B USD (SEC EDGAR) | 16.30B USD (Yahoo) | 5.10% | ❌ |\n| 영업CF | 2025-12-31 | -45.15B USD (SEC EDGAR) | -45.15B USD (Yahoo) | 0.00% | ✅ |\n| 자본 | 2025-12-31 | 124.97B USD (SEC EDGAR) | 124.97B USD (Yahoo) | 0.00% | ✅ |\n\n## 사용 규칙\n- 보고서와 Agent 분석의 정확한 수치는 이 표가 기준이다. 다른 출처 값이 다르면 **불일치로 표기**하고, 두 값을 맞춘 숫자를 지어내지 않는다.\n- `데이터 없음` 칸은 추정으로 채우지 않는다. 필요하면 다른 출처에서 가져와 출처를 붙인다.\n- ❌ 판정 항목은 원본 공시로 확인하기 전까지 결론의 근거로 쓰지 않는다.\n\n## Team Lead 주석 (2026-11-29)\n- 지배순이익 ❌(5.10%): SEC 17.18B USD는 순이익(우선주 배당 차감 전), Yahoo 16.30B USD는 보통주 귀속으로 보인다 — 10-K로 확인하고 EPS·ROE·ROTCE·PER은 보통주 귀속 기준으로 쓸 것.\n- 투자은행·트레이딩 회사라 매출(순수익)·영업CF·FCF는 의미가 다르다(영업CF는 트레이딩 자산 변동에 좌우). 부문별 순수익(Global Banking & Markets, Asset & Wealth Management), ROTCE, 효율성 비율, CET1·SCB, 관리자산(AUS)으로 분석할 것. 52주 고점 1,153.99 USD 대비 −29.6% 하락 원인을 확인할 것.\n"
+    }
+  },
+  "files": {},
+  "log": [
+    "2026-11-29 01:21:27 start",
+    "2026-11-29 01:21:28 put lessons",
+    "2026-11-29 01:21:28 done context",
+    "2026-11-29 01:21:40 put lessons",
+    "2026-11-29 01:22:03 put factsheet",
+    "2026-11-29 01:22:03 done factsheet"
+  ]
+}
