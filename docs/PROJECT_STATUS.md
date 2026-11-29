@@ -1,5 +1,11 @@
 # AI Berkshire — Project Status / Work Handoff
 
+## Phase 3 개별 종목 판단과 포트폴리오 구성 방법론 초안 완성 · 2026-11-30
+
+승인한 D-051~054를 포함해 편입·보유·축소·교체 절차를 정리했다. 종목 리포트의 차수별 추가 매수 비중을 전체 포트폴리오 평가액에 적용하고, 현금이 부족하면 희망액 비례 배정을 기본으로 한다. 분할 축소는 계획 수립 시점의 해당 종목 보유량을 기준으로 한다. [사용자 결정 기록](DECISIONS.md)
+
+실제 사례의 성과는 원장에 기록한 재검토 사건이 도래하면 당시 가능했던 대안과 비교해 평가한다. [Phase 4 사후 검증 기준](../methodology/fund-management/decision-outcome-review.md)
+
 ## Phase 2 자산배분 방법론 초안 완성 · 2026-11-29
 
 기존 5자산 연구에서 위험균형으로 동일가중을 대체하는 제안은 보류한다. 실증 결론은 잠정이다. IPS v0.5의 네 자산 각 25%는 성과 비교용이며 주식 비중에는 고정 목표를 두지 않는다. [잠정 결론](../reports/saa/20261120-allocation-handoff/README.md) · [IPS v0.5](../reports/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md)
