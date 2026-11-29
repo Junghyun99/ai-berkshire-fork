@@ -1,0 +1,319 @@
+{
+  "hashes": {
+    "supplement/raw/kodex-standard.xls": "031fde1cb2d3b82e482e926f7f61db4a120721200d34814a0fbb175d2b4dbc98",
+    "experiment/inputs/dividend-ledger.json": "eadb32fcad7d7747240c2dcdb2b41e7c5e55114ded48f7cb250f04ad4c3963e1",
+    "supplement/raw/naver-bond-adjusted.txt": "721ec612690d71bbaf240c585da53e74c36f06d2bfe122a5be0aeec7493cc2e6",
+    "original/raw/fred/DEXKOUS.csv": "0257f9e7f21bcb0bff94b8bb77c9e01369bf18ecd7d8673632a56db2370f8c64",
+    "experiment/inputs/rates.csv": "e32b26fcfe3944f02d4182589a644e8ecc3388f129997971d0cf997f479d02c8",
+    "original/raw/yahoo/SPY.json": "3e83365a8d52cf1ffde81e712363da988ddbe03f87438713277d4abcb899ec85",
+    "original/raw/yahoo/IEF.json": "ee0b09bd18ecee55765b8a4d70f9085fc3c1a1e13d977ed3f13257505f267c56"
+  },
+  "results": {
+    "0": {
+      "annual": {
+        "cagr": 0.10623760833574791,
+        "mdd": -0.14218134704127616,
+        "sortino_rf_proxy": 1.3480088597881812,
+        "sharpe_rf_proxy": 0.7889107892571324,
+        "total_turnover": 1.111806059875323,
+        "months": 117,
+        "trades": [
+          {
+            "signal": "2017-12",
+            "execution": "2018-01-02"
+          },
+          {
+            "signal": "2018-12",
+            "execution": "2019-01-02"
+          },
+          {
+            "signal": "2019-12",
+            "execution": "2020-01-02"
+          },
+          {
+            "signal": "2020-12",
+            "execution": "2021-01-04"
+          },
+          {
+            "signal": "2021-12",
+            "execution": "2022-01-03"
+          },
+          {
+            "signal": "2022-12",
+            "execution": "2023-01-03"
+          },
+          {
+            "signal": "2023-12",
+            "execution": "2024-01-02"
+          },
+          {
+            "signal": "2024-12",
+            "execution": "2025-01-02"
+          },
+          {
+            "signal": "2025-12",
+            "execution": "2026-01-02"
+          }
+        ],
+        "outside_months": 22,
+        "mean_max_drift": 0.03705773044679716,
+        "peak_max_drift": 0.15853182996044984,
+        "pending_at_end": null
+      },
+      "band": {
+        "cagr": 0.10158132358123706,
+        "mdd": -0.1416104184458853,
+        "sortino_rf_proxy": 1.3821511253978416,
+        "sharpe_rf_proxy": 0.8084410941525698,
+        "total_turnover": 1.1249985691473703,
+        "months": 117,
+        "trades": [
+          {
+            "signal": "2017-10",
+            "execution": "2017-11-01"
+          },
+          {
+            "signal": "2019-05",
+            "execution": "2019-06-03"
+          },
+          {
+            "signal": "2020-12",
+            "execution": "2021-01-04"
+          },
+          {
+            "signal": "2021-10",
+            "execution": "2021-11-01"
+          },
+          {
+            "signal": "2024-02",
+            "execution": "2024-03-04"
+          },
+          {
+            "signal": "2025-10",
+            "execution": "2025-11-03"
+          },
+          {
+            "signal": "2026-01",
+            "execution": "2026-02-02"
+          },
+          {
+            "signal": "2026-02",
+            "execution": "2026-03-03"
+          },
+          {
+            "signal": "2026-05",
+            "execution": "2026-06-01"
+          }
+        ],
+        "outside_months": 9,
+        "mean_max_drift": 0.02786498077234854,
+        "peak_max_drift": 0.08526995661271286,
+        "pending_at_end": null
+      }
+    },
+    "10": {
+      "annual": {
+        "cagr": 0.10611146029647878,
+        "mdd": -0.14218134704127605,
+        "sortino_rf_proxy": 1.345985062546286,
+        "sharpe_rf_proxy": 0.7879708170121204,
+        "total_turnover": 1.111806059875323,
+        "months": 117,
+        "trades": [
+          {
+            "signal": "2017-12",
+            "execution": "2018-01-02"
+          },
+          {
+            "signal": "2018-12",
+            "execution": "2019-01-02"
+          },
+          {
+            "signal": "2019-12",
+            "execution": "2020-01-02"
+          },
+          {
+            "signal": "2020-12",
+            "execution": "2021-01-04"
+          },
+          {
+            "signal": "2021-12",
+            "execution": "2022-01-03"
+          },
+          {
+            "signal": "2022-12",
+            "execution": "2023-01-03"
+          },
+          {
+            "signal": "2023-12",
+            "execution": "2024-01-02"
+          },
+          {
+            "signal": "2024-12",
+            "execution": "2025-01-02"
+          },
+          {
+            "signal": "2025-12",
+            "execution": "2026-01-02"
+          }
+        ],
+        "outside_months": 22,
+        "mean_max_drift": 0.03705773044679716,
+        "peak_max_drift": 0.15853182996044984,
+        "pending_at_end": null
+      },
+      "band": {
+        "cagr": 0.10145421675656019,
+        "mdd": -0.14161041844588507,
+        "sortino_rf_proxy": 1.3799601034464564,
+        "sharpe_rf_proxy": 0.8073221166565026,
+        "total_turnover": 1.1249985691473703,
+        "months": 117,
+        "trades": [
+          {
+            "signal": "2017-10",
+            "execution": "2017-11-01"
+          },
+          {
+            "signal": "2019-05",
+            "execution": "2019-06-03"
+          },
+          {
+            "signal": "2020-12",
+            "execution": "2021-01-04"
+          },
+          {
+            "signal": "2021-10",
+            "execution": "2021-11-01"
+          },
+          {
+            "signal": "2024-02",
+            "execution": "2024-03-04"
+          },
+          {
+            "signal": "2025-10",
+            "execution": "2025-11-03"
+          },
+          {
+            "signal": "2026-01",
+            "execution": "2026-02-02"
+          },
+          {
+            "signal": "2026-02",
+            "execution": "2026-03-03"
+          },
+          {
+            "signal": "2026-05",
+            "execution": "2026-06-01"
+          }
+        ],
+        "outside_months": 9,
+        "mean_max_drift": 0.027864980772348537,
+        "peak_max_drift": 0.08526995661271286,
+        "pending_at_end": null
+      }
+    },
+    "30": {
+      "annual": {
+        "cagr": 0.10585915085399722,
+        "mdd": -0.14218134704127594,
+        "sortino_rf_proxy": 1.3419372590578873,
+        "sharpe_rf_proxy": 0.7860865541300163,
+        "total_turnover": 1.111806059875323,
+        "months": 117,
+        "trades": [
+          {
+            "signal": "2017-12",
+            "execution": "2018-01-02"
+          },
+          {
+            "signal": "2018-12",
+            "execution": "2019-01-02"
+          },
+          {
+            "signal": "2019-12",
+            "execution": "2020-01-02"
+          },
+          {
+            "signal": "2020-12",
+            "execution": "2021-01-04"
+          },
+          {
+            "signal": "2021-12",
+            "execution": "2022-01-03"
+          },
+          {
+            "signal": "2022-12",
+            "execution": "2023-01-03"
+          },
+          {
+            "signal": "2023-12",
+            "execution": "2024-01-02"
+          },
+          {
+            "signal": "2024-12",
+            "execution": "2025-01-02"
+          },
+          {
+            "signal": "2025-12",
+            "execution": "2026-01-02"
+          }
+        ],
+        "outside_months": 22,
+        "mean_max_drift": 0.03705773044679716,
+        "peak_max_drift": 0.15853182996044984,
+        "pending_at_end": null
+      },
+      "band": {
+        "cagr": 0.10119999441063698,
+        "mdd": -0.14161041844588462,
+        "sortino_rf_proxy": 1.3755780430255207,
+        "sharpe_rf_proxy": 0.8050800025253866,
+        "total_turnover": 1.1249985691473703,
+        "months": 117,
+        "trades": [
+          {
+            "signal": "2017-10",
+            "execution": "2017-11-01"
+          },
+          {
+            "signal": "2019-05",
+            "execution": "2019-06-03"
+          },
+          {
+            "signal": "2020-12",
+            "execution": "2021-01-04"
+          },
+          {
+            "signal": "2021-10",
+            "execution": "2021-11-01"
+          },
+          {
+            "signal": "2024-02",
+            "execution": "2024-03-04"
+          },
+          {
+            "signal": "2025-10",
+            "execution": "2025-11-03"
+          },
+          {
+            "signal": "2026-01",
+            "execution": "2026-02-02"
+          },
+          {
+            "signal": "2026-02",
+            "execution": "2026-03-03"
+          },
+          {
+            "signal": "2026-05",
+            "execution": "2026-06-01"
+          }
+        ],
+        "outside_months": 9,
+        "mean_max_drift": 0.027864980772348537,
+        "peak_max_drift": 0.08526995661271286,
+        "pending_at_end": null
+      }
+    }
+  }
+}
