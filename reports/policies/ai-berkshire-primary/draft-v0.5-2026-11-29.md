@@ -42,4 +42,4 @@ AI는 조사와 제안을 담당한다. 투자 제안은 정책·위험 검증�
 - **Phase 2 연구**에서 자산군별 미래 기대수익률의 근거와 가정을 정리한다. 한국 10년 국고채는 공식 장기 총수익 시계열을 확보·검증하는 과제가 남아 있다. 기존 148070 수정가격 자료를 사용한 결과에는 연구용 대체자료임을 표시한다. [자료 출처와 검증 상태](../../../docs/DATA_SOURCES.md)
 - **실제 운용 검토 시점**에 계좌별 상품 적격성·위험자산 제한·세후 성과·유동성·잔고를 별도로 확인한다. 개별 계좌 식별정보는 정책서에 기록하지 않는다.
 
-[이전 IPS v0.4](draft-v0.4-2026-10-28.md) · [자산배분 조항](asset-allocation-draft.md) · [전략 평가 조항](strategy-evaluation-draft.md) · [사용자 결정 기록](../../../docs/DECISIONS.md) · [승인·개정 절차](../../../methodology/fund-management/ips-lifecycle.md)
+[이전 IPS v0.4](draft-v0.4-2026-10-28.md) · [자산배분 조항](asset-allocation-draft.md) · [전략 평가 조항](strategy-evaluation-draft.md) · [승인·개정 절차](../../../methodology/fund-management/ips-lifecycle.md)

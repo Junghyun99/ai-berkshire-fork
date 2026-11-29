@@ -4,7 +4,7 @@
 
 ## 기준과 이미 확인된 조건
 
-단일 기준 저장소 main `1e99f380b84b3385d7ad141be4d336b954434887`에서 [결정 원장](../../../docs/DECISIONS.md), [IPS v0.4](../ai-berkshire-primary/draft-v0.4-2026-10-28.md) 및 계승된 [v0.3](../ai-berkshire-primary/draft-v0.3-2026-10-28.md)·[v0.2](../ai-berkshire-primary/draft-v0.2-2026-10-28.md)를 대조했다. 평가 관련 선택은 [평가계획](../../saa/20261101-evaluation-plan/README.md)과 연결한다.
+단일 기준 저장소 main `1e99f380b84b3385d7ad141be4d336b954434887`에서 [결정 원장](https://github.com/Junghyun99/ai-berkshire-fork/blob/1e99f380b84b3385d7ad141be4d336b954434887/docs/DECISIONS.md), [IPS v0.4](../ai-berkshire-primary/draft-v0.4-2026-10-28.md) 및 계승된 [v0.3](../ai-berkshire-primary/draft-v0.3-2026-10-28.md)·[v0.2](../ai-berkshire-primary/draft-v0.2-2026-10-28.md)를 대조했다. 평가 관련 선택은 [평가계획](../../saa/20261101-evaluation-plan/README.md)과 연결한다.
 
 - 사용자 확인: 위험 대비 수익률 개선, 기간 10~20년, 일반계좌·ISA·연금저축·IRP 통합, KRW 주 기준·USD 보조.
 - 주식·ETF·채권·현금성 자산 및 레버리지 ETF는 후보군이다. 상장시장과 경제적 노출을 분리한다.
