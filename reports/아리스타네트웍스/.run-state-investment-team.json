@@ -1,0 +1,80 @@
+{
+  "company": "아리스타네트웍스",
+  "ticker": "ANET",
+  "skill": "investment-team",
+  "started": "2026-11-29 07:24:39",
+  "steps": {
+    "context": {
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 07:24:39",
+      "error": "",
+      "note": ""
+    },
+    "factsheet": {
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 07:25:04",
+      "error": "",
+      "note": ""
+    },
+    "view-duan": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-buffett": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-munger": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-lilu": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "rebuttal": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "final": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "plan": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "readme": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "check": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "ledger": {
+      "status": "대기",
+      "attempts": 0
+    }
+  },
+  "blobs": {
+    "lessons": {
+      "saved": "2026-11-29 07:24:39",
+      "text": "# 아리스타네트웍스 과거 판단·교훈\n## show\nNO_DATA: ANET 의 과거 판단 기록이 없습니다.\n  쓸 수 있는 데이터가 없습니다. 값을 추정하거나 지어내지 말고 '데이터 없음'으로 기록하세요.\n## lessons\nNO_DATA: 조건에 맞는 교훈이 없습니다(회고가 아직 없거나 종목·태그·시장이 일치하지 않음).\n  쓸 수 있는 데이터가 없습니다. 값을 추정하거나 지어내지 말고 '데이터 없음'으로 기록하세요.\n"
+    },
+    "factsheet": {
+      "saved": "2026-11-29 07:25:04",
+      "text": "# 팩트시트: Arista Networks, Inc. (ANET)\n\n생성: 2026-11-29 07:24 — **현재 시점 스냅샷**(과거 시점 분석에는 쓰지 말 것) · 주가 통화 USD · 재무 통화 USD\n\n## 시세·밸류에이션\n| 항목 | 값 | 출처 | 기준일 |\n|---|---|---|---|\n| 현재가 | 174.73 USD | Yahoo chart | 2026-11-27 |\n| 52주 최고 | 217.41 USD | Yahoo chart | 2026-11-27 |\n| 52주 최저 | 115.42 USD | Yahoo chart | 2026-11-27 |\n| 발행주식수 | 1,263,400,000주 | Yahoo timeseries | 2026-09-30 |\n| 시가총액 | 225.28B USD | Yahoo timeseries | 2026-11-23 |\n| PER(TTM) | 47.80배 | Yahoo timeseries | 2026-11-23 |\n| PBR | 13.70배 | Yahoo timeseries | 2026-11-23 |\n\n## 연간 재무 (재무 통화 USD, 출처 Yahoo timeseries)\n| 회계연도 | 매출 | 영업이익 | 지배순이익 | 희석EPS | 자본 | 영업CF | CapEx | FCF | 영업이익률 | 순이익률 | ROE | 영업CF/순이익 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 2023-12-31 | 5.86B USD | 2.26B USD | 2.09B USD | 1.65 USD | 7.22B USD | 2.03B USD | -34.4M USD | 2.00B USD | 38.5% | 35.6% | 28.9% | 0.97 |\n| 2024-12-31 | 7.00B USD | 2.94B USD | 2.85B USD | 2.23 USD | 9.99B USD | 3.71B USD | -32.0M USD | 3.68B USD | 42.0% | 40.7% | 28.5% | 1.30 |\n| 2025-12-31 | 9.01B USD | 3.86B USD | 3.51B USD | 2.75 USD | 12.37B USD | 4.37B USD | -119.5M USD | 4.25B USD | 42.8% | 39.0% | 28.4% | 1.25 |\n\n## 교차 검증 (기준 = 1차 출처, ≤1% ✅ / 1~5% ⚠️ / >5% ❌)\n| 항목 | 기간 | 기준(출처) | 비교(출처) | 편차 | 판정 |\n|---|---|---|---|---|---|\n| 시가총액 검산(주가×주식수) | 2026-11-27 | 225.28B USD (Yahoo 시총) | 220.75B USD (주가×발행주식수) | 2.01% | ⚠️ |\n| 매출 | 2025-12-31 | 9.01B USD (SEC EDGAR) | 9.01B USD (Yahoo) | 0.00% | ✅ |\n| 영업이익 | 2025-12-31 | 3.86B USD (SEC EDGAR) | 3.86B USD (Yahoo) | 0.00% | ✅ |\n| 지배순이익 | 2025-12-31 | 3,511 USD (SEC EDGAR) | 3.51B USD (Yahoo) | 100011292.77% | ❌ |\n| 영업CF | 2025-12-31 | 4.37B USD (SEC EDGAR) | 4.37B USD (Yahoo) | 0.00% | ✅ |\n| 자본 | 2025-12-31 | 12.37B USD (SEC EDGAR) | 12.37B USD (Yahoo) | 0.00% | ✅ |\n\n## 사용 규칙\n- 보고서와 Agent 분석의 정확한 수치는 이 표가 기준이다. 다른 출처 값이 다르면 **불일치로 표기**하고, 두 값을 맞춘 숫자를 지어내지 않는다.\n- `데이터 없음` 칸은 추정으로 채우지 않는다. 필요하면 다른 출처에서 가져와 출처를 붙인다.\n- ❌ 판정 항목은 원본 공시로 확인하기 전까지 결론의 근거로 쓰지 않는다.\n\n## Team Lead 주석 (2026-11-29)\n- 지배순이익 ❌는 단위 표기 오류다: SEC 값 3,511(백만 USD)과 Yahoo 3.51B USD는 같은 값이다(편차 0%). 결론에 영향 없음.\n- 주가 174.73 USD는 52주 고점 217.41 USD 대비 −19.6%. PER 47.8배·PBR 13.7배의 고성장 밸류에이션 — AI 데이터센터 네트워크(Meta·Microsoft 고객 집중도) 사이클과 성장 지속성을 확인할 것. 주식분할 여부도 확인.\n"
+    }
+  },
+  "files": {},
+  "log": [
+    "2026-11-29 07:24:39 start",
+    "2026-11-29 07:24:39 put lessons",
+    "2026-11-29 07:24:39 done context",
+    "2026-11-29 07:25:04 put factsheet",
+    "2026-11-29 07:25:04 done factsheet"
+  ]
+}
