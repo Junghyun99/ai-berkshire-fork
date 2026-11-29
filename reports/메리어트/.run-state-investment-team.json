@@ -1,0 +1,80 @@
+{
+  "company": "메리어트",
+  "ticker": "MAR",
+  "skill": "investment-team",
+  "started": "2026-11-29 22:55:42",
+  "steps": {
+    "context": {
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 22:55:42",
+      "error": "",
+      "note": ""
+    },
+    "factsheet": {
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 22:56:35",
+      "error": "",
+      "note": ""
+    },
+    "view-duan": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-buffett": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-munger": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-lilu": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "rebuttal": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "final": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "plan": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "readme": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "check": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "ledger": {
+      "status": "대기",
+      "attempts": 0
+    }
+  },
+  "blobs": {
+    "lessons": {
+      "saved": "2026-11-29 22:55:42",
+      "text": "NO_DATA: MAR 의 과거 판단 기록이 없습니다.\n  쓸 수 있는 데이터가 없습니다. 값을 추정하거나 지어내지 말고 '데이터 없음'으로 기록하세요.\nNO_DATA: 조건에 맞는 교훈이 없습니다(회고가 아직 없거나 종목·태그·시장이 일치하지 않음).\n  쓸 수 있는 데이터가 없습니다. 값을 추정하거나 지어내지 말고 '데이터 없음'으로 기록하세요.\n"
+    },
+    "factsheet": {
+      "saved": "2026-11-29 22:56:35",
+      "text": "# 팩트시트: Marriott International, Inc. (MAR)\n\n생성: 2026-11-29 22:55 — **현재 시점 스냅샷**(과거 시점 분석에는 쓰지 말 것) · 주가 통화 USD · 재무 통화 USD\n\n## 시세·밸류에이션\n| 항목 | 값 | 출처 | 기준일 |\n|---|---|---|---|\n| 현재가 | 421.01 USD | Yahoo chart | 2026-11-27 |\n| 52주 최고 | 433.30 USD | Yahoo chart | 2026-11-27 |\n| 52주 최저 | 282.03 USD | Yahoo chart | 2026-11-27 |\n| 발행주식수 | 258,400,000주 | Yahoo timeseries | 2026-09-30 |\n| 시가총액 | 107.03B USD | Yahoo timeseries | 2026-11-23 |\n| PER(TTM) | 40.54배 | Yahoo timeseries | 2026-11-20 |\n| PBR | 데이터 없음 | Yahoo timeseries | - |\n\n## 연간 재무 (재무 통화 USD, 출처 Yahoo timeseries)\n| 회계연도 | 매출 | 영업이익 | 지배순이익 | 희석EPS | 자본 | 영업CF | CapEx | FCF | 영업이익률 | 순이익률 | ROE | 영업CF/순이익 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 2023-12-31 | 23.71B USD | 3.92B USD | 3.08B USD | 10.18 USD | -682.0M USD | 3.17B USD | -452.0M USD | 2.72B USD | 16.5% | 13.0% | -452.1% | 1.03 |\n| 2024-12-31 | 25.10B USD | 3.84B USD | 2.38B USD | 8.33 USD | -2.99B USD | 2.75B USD | -750.0M USD | 2.00B USD | 15.3% | 9.5% | -79.4% | 1.16 |\n| 2025-12-31 | 26.19B USD | 4.14B USD | 2.60B USD | 9.51 USD | -3.77B USD | 3.21B USD | -604.0M USD | 2.61B USD | 15.8% | 9.9% | -69.0% | 1.23 |\n\n## 교차 검증 (기준 = 1차 출처, ≤1% ✅ / 1~5% ⚠️ / >5% ❌)\n| 항목 | 기간 | 기준(출처) | 비교(출처) | 편차 | 판정 |\n|---|---|---|---|---|---|\n| 시가총액 검산(주가×주식수) | 2026-11-27 | 107.03B USD (Yahoo 시총) | 108.79B USD (주가×발행주식수) | 1.65% | ⚠️ |\n| 매출 | 2025-12-31 | 26.19B USD (SEC EDGAR) | 26.19B USD (Yahoo) | 0.00% | ✅ |\n| 영업이익 | 2025-12-31 | 4.14B USD (SEC EDGAR) | 4.14B USD (Yahoo) | 0.05% | ✅ |\n| 지배순이익 | 2025-12-31 | 2.60B USD (SEC EDGAR) | 2.60B USD (Yahoo) | 0.00% | ✅ |\n| 영업CF | 2025-12-31 | 3.21B USD (SEC EDGAR) | 3.21B USD (Yahoo) | 0.00% | ✅ |\n| 자본 | 2025-12-31 | -3.77B USD (SEC EDGAR) | -3.77B USD (Yahoo) | 0.00% | ✅ |\n\n## 사용 규칙\n- 보고서와 Agent 분석의 정확한 수치는 이 표가 기준이다. 다른 출처 값이 다르면 **불일치로 표기**하고, 두 값을 맞춘 숫자를 지어내지 않는다.\n- `데이터 없음` 칸은 추정으로 채우지 않는다. 필요하면 다른 출처에서 가져와 출처를 붙인다.\n- ❌ 판정 항목은 원본 공시로 확인하기 전까지 결론의 근거로 쓰지 않는다.\n\n## Team Lead 주석 (2026-11-29)\n- 자본이 음수(2025 −3.77B USD, 자사주 매입 누적)라 ROE·PBR은 의미가 없다 — ROIC·EV/EBITDA·FCF로 분석할 것.\n- 현재가 421.01 USD는 52주 고점 433.30 USD 근처(−2.8%), 저점 282.03 USD 대비 +49%다. 상승 원인을 확인할 것.\n- PER(TTM) 40.54배는 높다 — 2024 순이익 감소(3.08→2.38B, 일회성 비용 여부)와 3Q26까지 TTM 이익을 SEC 10-Q로 확인할 것.\n- 시가총액 ⚠️(1.65%)는 기준일 차이로 보인다 — 421.01 × 10-Q 발행주식수로 다시 계산할 것.\n- 자산 경량 프랜차이즈·관리 수수료 모델: 매출 26.19B 중 원가 상환(cost reimbursement) 매출을 분리해 수수료 매출·RevPAR·순객실 증가(NUG)로 분석할 것.\n"
+    }
+  },
+  "files": {},
+  "log": [
+    "2026-11-29 22:55:42 start",
+    "2026-11-29 22:55:42 put lessons",
+    "2026-11-29 22:55:42 done context",
+    "2026-11-29 22:56:35 put factsheet",
+    "2026-11-29 22:56:35 done factsheet"
+  ]
+}
