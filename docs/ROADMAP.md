@@ -1,5 +1,9 @@
 # ai-berkshire Roadmap
 
+## Phase 1 통합 초안과 Phase 2 후속 연구 · 2026-11-29
+
+[IPS v0.5 통합 초안](../reports/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md)에 연구용 정책 조항을 정리했다. Phase 2에서는 자산군별 미래 기대수익률 가정의 근거를 기록하고 한국 10년 국고채 공식 장기 총수익 시계열을 확보해 기존 ETF 대체자료와 대조한다. 실제 계좌별 적격성·세후 평가와 정책 활성화는 별도 운용 검토 사항이다.
+
 ## Phase 4 방법론 완결 — 2026-11-29
 
 [사후 검증 기준 v1.0](../methodology/fund-management/decision-outcome-review.md)을 확정했다. 이후 작업은 원장에서 재검토 사건이 도래한 판단에 이 기준을 적용하는 것이다. 새 진입 전략 실험은 별도 연구 제안으로 다룬다.

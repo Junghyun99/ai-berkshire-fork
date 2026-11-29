@@ -7,12 +7,12 @@ AI Berkshire는 장기 위험 대비 수익률(Sharpe·Sortino) 개선을 목표
 | 단계 | 이 단계에서 답할 질문 | 먼저 읽을 문서 |
 |---|---|---|
 | 0. 의사결정 구조 | 기업 연구가 투자 제안이 된 뒤, 정책 검증과 사용자 승인은 어디에서 이루어지는가? | [운용 구조와 역할](fund-management/architecture.md) |
-| 1. 투자정책 | 무엇을 위해, 어떤 기간·자산·통화·제약 아래 판단하는가? | [IPS 작성 양식](fund-management/investment-policy-template.md) · [프로젝트 정책 v0.4 초안](../reports/policies/ai-berkshire-primary/draft-v0.4-2026-10-28.md) |
+| 1. 투자정책 | 무엇을 위해, 어떤 기간·자산·통화·제약 아래 판단하는가? | [IPS 작성 양식](fund-management/investment-policy-template.md) · [프로젝트 투자정책 통합 초안 v0.5](../reports/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md) |
 | 2. 자산배분 | 전체 자산 중 주식 비중을 얼마나 둘 것인가? 방어자산을 함께 두면 낙폭과 위험조정수익은 어떻게 달라지는가? | [자산배분 방법론](../research/phase2-1-strategic-asset-allocation-methodology.md) · [백테스트의 잠정 결론](../reports/saa/20261120-allocation-handoff/README.md) |
 | 3. 개별 종목 판단과 포트폴리오 구성 | 어떤 기업을 어떤 조건에서 살 것인가? 첫 비중과 매수 재원은 어떻게 정하고, 보유 후 무엇이 바뀌면 줄일 것인가? | [기업 분석 결과를 투자 판단에 연결하는 방법](fund-management/skill-reuse-and-handoff.md) · [첫 편입액과 최대 비중](fund-management/initial-position-sizing.md) |
 | 4. 판단의 사후 검증 | 당시 근거와 가능한 대안을 놓고 보면 판단은 타당했는가? 이후 어떤 증거로 다시 평가하는가? | [매수·관망·보유·매도·교체의 사후 검증 기준 v1.0](fund-management/decision-outcome-review.md) |
 
-**현재 위치 · 2026-11-29.** 투자정책 v0.4는 DRAFT다. 자산배분 연구는 잠정 결론까지 정리했다. [자산배분 초안](../reports/policies/ai-berkshire-primary/asset-allocation-draft.md)은 주식 비중에 고정 목표를 두지 않고 30~70%를 검토 기준으로 삼는다. 개별주 편입·보유·교체 방법을 문서화했고, Phase 4는 사후 검증 기준 v1.0을 확정했다. 개별 판단의 결과는 원장에 기록된 재검토 사건이 도래할 때 평가한다. [프로젝트 상태](../docs/PROJECT_STATUS.md) · [사용자 결정 기록](../docs/DECISIONS.md)
+**현재 위치 · 2026-11-29.** 투자정책 통합 초안 v0.5는 DRAFT다. 자산배분 연구는 잠정 결론까지 정리했다. [자산배분 초안](../reports/policies/ai-berkshire-primary/asset-allocation-draft.md)은 주식 비중에 고정 목표를 두지 않고 30~70%를 검토 기준으로 삼는다. 개별주 편입·보유·교체 방법을 문서화했고, Phase 4는 사후 검증 기준 v1.0을 확정했다. 개별 판단의 결과는 원장에 기록된 재검토 사건이 도래할 때 평가한다. [프로젝트 상태](../docs/PROJECT_STATUS.md) · [사용자 결정 기록](../docs/DECISIONS.md)
 
 ## 질문별 상세 문서
 
