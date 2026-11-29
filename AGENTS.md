@@ -49,7 +49,7 @@ Before modifying this repository from Work or another agent runtime, read:
 1. `CLAUDE.md` and this file (existing instructions remain in force).
 2. `docs/PROJECT_STATUS.md` for current PR dependencies, known incomplete tests, and source of truth.
 3. `methodology/README.md` for the current decision workflow. Record approved changes directly in the governing policy, methodology or operating instructions. In the PR, state what was approved and why.
-4. `docs/ROADMAP.md` for the research/development sequence.
+4. For follow-up asset allocation research, check the reopening conditions in `research/phase2-1-strategic-asset-allocation-methodology.md`.
 5. `research/phase2-2-saa-data-cma-design.md` for data-source selection and return/FX quality rules; follow its audit links for the inputs actually used.
 6. `reports/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md` for latest **DRAFT, NOT ACTIVE** investment policy.
 
