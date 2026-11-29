@@ -51,6 +51,7 @@
 | D-045 | 사용자 정책 초안 선택 · 2026-11-29 | 벤치마크의 S&P 500과 IEF는 달러 환노출로 평가한다. | 사용자 답변 “환노출로 승인한다”. 두 자산의 달러 기준 총수익률에 같은 기간 원·달러 환율 변동을 반영해 원화 성과를 산출한다. | [전략 평가 조항](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-046 | 사용자 정책 초안 선택 · 2026-11-29 | 전략·벤치마크 연구의 주평가 기준은 배당·이자 재투자, 거래비용 차감 후, 투자자 세전 원화 총수익률이다. | D-015의 수익률·세금 기준을 구체화했다. 양쪽에 같은 비용 산정 방식을 적용하고 각각의 거래금액을 반영한다. 계좌별 세후 평가는 실제 운용 검토 단계로 둔다. | [전략 평가 조항](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 | D-047 | 사용자 정책 초안 선택 · 2026-11-29 | 전략·벤치마크 성과 비교는 TWR을 주기준으로 한다. 실제 납입·인출 기록과 평가액이 있을 때 MWR로 투자자 성과를 보조 평가한다. | 사용자가 두 수익률의 역할을 승인했다. D-046의 원화 총수익 기준에 적용한다. | [전략 평가 조항](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
+| D-048 | 사용자 정책 초안 선택 · 2026-11-29 | 주식 부분 벤치마크도 전체 벤치마크와 같은 날 연 1회 KOSPI 200 50%, S&P 500 50%로 복원한다. | 사용자가 D-044의 연간 일정을 D-028의 주식 벤치마크에도 적용하기로 했다. | [전략 평가 조항](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) · #149 |
 
 ## 기록 변경 규칙
 
