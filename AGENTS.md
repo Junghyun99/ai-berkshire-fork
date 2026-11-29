@@ -50,7 +50,7 @@ Before modifying this repository from Work or another agent runtime, read:
 2. `docs/PROJECT_STATUS.md` for current PR dependencies, known incomplete tests, and source of truth.
 3. `methodology/README.md` for the current decision workflow. Record approved changes directly in the governing policy, methodology or operating instructions. In the PR, state what was approved and why.
 4. `docs/ROADMAP.md` for the research/development sequence.
-5. `docs/DATA_SOURCES.md` for data provenance, live-download status, and return/FX quality rules.
+5. `research/phase2-2-saa-data-cma-design.md` for data-source selection and return/FX quality rules; follow its audit links for the inputs actually used.
 6. `reports/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md` for latest **DRAFT, NOT ACTIVE** investment policy.
 
 **Mandatory safety boundaries:** PR merge does not equal investment-policy approval; policy validators and the local registry are incomplete MVPs. Never infer successful tests from committed test files. Never invent actual financial data, backtest results, active policies, broker actions, or authenticated human approvals.
