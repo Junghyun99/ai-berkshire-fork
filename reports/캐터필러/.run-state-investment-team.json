@@ -1,0 +1,80 @@
+{
+  "company": "캐터필러",
+  "ticker": "CAT",
+  "skill": "investment-team",
+  "started": "2026-11-29 00:59:21",
+  "steps": {
+    "context": {
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 00:59:22",
+      "error": "",
+      "note": ""
+    },
+    "factsheet": {
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 00:59:53",
+      "error": "",
+      "note": ""
+    },
+    "view-duan": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-buffett": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-munger": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "view-lilu": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "rebuttal": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "final": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "plan": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "readme": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "check": {
+      "status": "대기",
+      "attempts": 0
+    },
+    "ledger": {
+      "status": "대기",
+      "attempts": 0
+    }
+  },
+  "blobs": {
+    "lessons": {
+      "saved": "2026-11-29 00:59:22",
+      "text": "# 캐터필러 과거 판단·교훈\n## show\nNO_DATA: CAT 의 과거 판단 기록이 없습니다.\n  쓸 수 있는 데이터가 없습니다. 값을 추정하거나 지어내지 말고 '데이터 없음'으로 기록하세요.\n## lessons\nNO_DATA: 조건에 맞는 교훈이 없습니다(회고가 아직 없거나 종목·태그·시장이 일치하지 않음).\n  쓸 수 있는 데이터가 없습니다. 값을 추정하거나 지어내지 말고 '데이터 없음'으로 기록하세요.\n"
+    },
+    "factsheet": {
+      "saved": "2026-11-29 00:59:53",
+      "text": "# 팩트시트: Caterpillar Inc. (CAT)\n\n생성: 2026-11-29 00:59 — **현재 시점 스냅샷**(과거 시점 분석에는 쓰지 말 것) · 주가 통화 USD · 재무 통화 USD\n\n## 시세·밸류에이션\n| 항목 | 값 | 출처 | 기준일 |\n|---|---|---|---|\n| 현재가 | 561.74 USD | Yahoo chart | 2026-11-27 |\n| 52주 최고 | 1,073.46 USD | Yahoo chart | 2026-11-27 |\n| 52주 최저 | 508.11 USD | Yahoo chart | 2026-11-27 |\n| 발행주식수 | 457,594,174주 | Yahoo timeseries | 2026-09-30 |\n| 시가총액 | 250.32B USD | Yahoo timeseries | 2026-11-23 |\n| PER(TTM) | 21.47배 | Yahoo timeseries | 2026-11-23 |\n| PBR | 11.65배 | Yahoo timeseries | 2026-11-23 |\n\n## 연간 재무 (재무 통화 USD, 출처 Yahoo timeseries)\n| 회계연도 | 매출 | 영업이익 | 지배순이익 | 희석EPS | 자본 | 영업CF | CapEx | FCF | 영업이익률 | 순이익률 | ROE | 영업CF/순이익 |\n|---|---|---|---|---|---|---|---|---|---|---|---|---|\n| 2023-12-31 | 67.06B USD | 12.97B USD | 10.34B USD | 20.12 USD | 19.49B USD | 12.88B USD | -3.09B USD | 9.79B USD | 19.3% | 15.4% | 53.0% | 1.25 |\n| 2024-12-31 | 64.81B USD | 13.07B USD | 10.79B USD | 22.05 USD | 19.49B USD | 12.04B USD | -3.21B USD | 8.82B USD | 20.2% | 16.7% | 55.4% | 1.12 |\n| 2025-12-31 | 67.59B USD | 11.15B USD | 8.88B USD | 18.81 USD | 21.32B USD | 11.74B USD | -4.29B USD | 7.45B USD | 16.5% | 13.1% | 41.7% | 1.32 |\n\n## 교차 검증 (기준 = 1차 출처, ≤1% ✅ / 1~5% ⚠️ / >5% ❌)\n| 항목 | 기간 | 기준(출처) | 비교(출처) | 편차 | 판정 |\n|---|---|---|---|---|---|\n| 시가총액 검산(주가×주식수) | 2026-11-27 | 250.32B USD (Yahoo 시총) | 257.05B USD (주가×발행주식수) | 2.69% | ⚠️ |\n| 매출 | 2025-12-31 | 67.59B USD (SEC EDGAR) | 67.59B USD (Yahoo) | 0.00% | ✅ |\n| 영업이익 | 2025-12-31 | 11.15B USD (SEC EDGAR) | 11.15B USD (Yahoo) | 0.00% | ✅ |\n| 지배순이익 | 2025-12-31 | 데이터 없음 (SEC EDGAR) | 8.88B USD (Yahoo) | - | 비교 불가 |\n| 영업CF | 2025-12-31 | 11.74B USD (SEC EDGAR) | 11.74B USD (Yahoo) | 0.00% | ✅ |\n| 자본 | 2025-12-31 | 21.32B USD (SEC EDGAR) | 21.32B USD (Yahoo) | 0.00% | ✅ |\n\n## 사용 규칙\n- 보고서와 Agent 분석의 정확한 수치는 이 표가 기준이다. 다른 출처 값이 다르면 **불일치로 표기**하고, 두 값을 맞춘 숫자를 지어내지 않는다.\n- `데이터 없음` 칸은 추정으로 채우지 않는다. 필요하면 다른 출처에서 가져와 출처를 붙인다.\n- ❌ 판정 항목은 원본 공시로 확인하기 전까지 결론의 근거로 쓰지 않는다.\n\n## Team Lead 주석 (2026-11-29)\n- 52주 최고 1,073.46 USD 대비 현재가 561.74 USD(−47.7%) — 급락 원인(실적·가이던스·주식분할 여부·데이터 오류)을 먼저 확인할 것. 주식수·EPS가 분할로 바뀌었는지 SEC 10-Q로 검증.\n- 지배순이익 SEC '데이터 없음' — 10-K로 확인. 연결에 Cat Financial(금융 자회사)이 있어 부채·현금흐름은 ME&T(기계·에너지·운송)와 금융을 나눠 볼 것. PBR 11.65배는 대규모 자사주 매입으로 자본이 작기 때문.\n"
+    }
+  },
+  "files": {},
+  "log": [
+    "2026-11-29 00:59:21 start",
+    "2026-11-29 00:59:22 put lessons",
+    "2026-11-29 00:59:22 done context",
+    "2026-11-29 00:59:53 put factsheet",
+    "2026-11-29 00:59:53 done factsheet"
+  ]
+}
