@@ -12,7 +12,7 @@ AI Berkshire는 장기 위험 대비 수익률(Sharpe·Sortino) 개선을 목표
 | 3. 개별 종목 판단과 포트폴리오 구성 | 어떤 기업을 어떤 조건에서 살 것인가? 첫 비중과 매수 재원은 어떻게 정하고, 보유 후 무엇이 바뀌면 줄일 것인가? | [기업 분석 결과를 투자 판단에 연결하는 방법](fund-management/skill-reuse-and-handoff.md) · [첫 편입액과 최대 비중](fund-management/initial-position-sizing.md) |
 | 4. 판단의 사후 검증 | 당시 근거와 가능한 대안을 놓고 보면 판단은 타당했는가? 이후 어떤 증거로 다시 평가하는가? | [매수·관망·보유·매도·교체의 사후 검증 기준 v1.0](fund-management/decision-outcome-review.md) |
 
-**현재 위치 · 2026-11-29.** 투자정책 v0.4는 DRAFT다. 자산배분 연구는 잠정 결론까지 정리했고 최종 주식 비중은 미정이다. 개별주 편입·보유·교체 방법을 문서화했고, Phase 4는 사후 검증 기준 v1.0을 확정했다. 개별 판단의 결과는 원장에 기록된 재검토 사건이 도래할 때 평가한다. [프로젝트 상태](../docs/PROJECT_STATUS.md) · [사용자 결정 기록](../docs/DECISIONS.md)
+**현재 위치 · 2026-11-29.** 투자정책 v0.4는 DRAFT다. 자산배분 연구는 잠정 결론까지 정리했다. [자산배분 초안](../reports/policies/ai-berkshire-primary/asset-allocation-draft.md)은 주식 비중에 고정 목표를 두지 않고 30~70%를 검토 기준으로 삼는다. 개별주 편입·보유·교체 방법을 문서화했고, Phase 4는 사후 검증 기준 v1.0을 확정했다. 개별 판단의 결과는 원장에 기록된 재검토 사건이 도래할 때 평가한다. [프로젝트 상태](../docs/PROJECT_STATUS.md) · [사용자 결정 기록](../docs/DECISIONS.md)
 
 ## 질문별 상세 문서
 
