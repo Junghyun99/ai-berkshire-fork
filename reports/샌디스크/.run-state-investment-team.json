@@ -27,8 +27,12 @@
       "attempts": 0
     },
     "view-munger": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-29 23:03:28",
+      "error": "",
+      "note": "",
+      "sha": "cafa7e36c156060e"
     },
     "view-lilu": {
       "status": "대기",
@@ -75,6 +79,7 @@
     "2026-11-29 22:55:41 put lessons",
     "2026-11-29 22:55:41 done context",
     "2026-11-29 22:56:35 put factsheet",
-    "2026-11-29 22:56:35 done factsheet"
+    "2026-11-29 22:56:35 done factsheet",
+    "2026-11-29 23:03:28 done view-munger"
   ]
 }
