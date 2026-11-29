@@ -1,5 +1,11 @@
 # AI Berkshire — Project Status / Work Handoff
 
+## Phase 2 자산배분 방법론 초안 완성 · 2026-11-29
+
+기존 5자산 연구에서 위험균형으로 동일가중을 대체하는 제안은 보류한다. 실증 결론은 잠정이다. IPS v0.5의 네 자산 각 25%는 성과 비교용이며 주식 비중에는 고정 목표를 두지 않는다. [잠정 결론](../reports/saa/20261120-allocation-handoff/README.md) · [IPS v0.5](../reports/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md)
+
+국채 대체자료 민감도는 [#154](https://github.com/Junghyun99/ai-berkshire-fork/pull/154), 환율 공표일 표본 대조는 [#155](https://github.com/Junghyun99/ai-berkshire-fork/pull/155)에 기록했다. 환율 공표일 점검은 이 표본에서 마친다. 후속 검증을 재개할 조건은 [로드맵](ROADMAP.md)에 정리했다.
+
 ## Phase 4 사후 검증 기준 확정 — 2026-11-29
 
 [방법론 v1.0](../methodology/fund-management/decision-outcome-review.md)에 판단별 대조군, 사건별 재검토 시점, 절차·논지·결과의 판정과 유보 기준을 기록했다. Phase 4 방법론 연구를 종결한다. 개별 판단의 장기 성과는 해당 증거가 관측될 때 별도로 평가한다.
