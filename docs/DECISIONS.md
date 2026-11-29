@@ -48,6 +48,7 @@
 | D-042 | 사용자 정책 조항 승인 · 2026-11-29 | 레버리지 주식 ETF의 전체 자산 대비 합산 평가액 비중에 별도 재검토선을 둔다. | D-041의 합산 비중 관리 방식을 재검토선으로 정했다. 매수 후 기준 초과 시 재검토를 거쳐 추가 편입할 수 있다. 기준 비율은 미정이다. | [자산배분 조항 초안](../reports/policies/ai-berkshire-primary/asset-allocation-draft.md) |
 | D-043 | 사용자 정책 조항 승인 · 2026-11-29 | 매수 후 레버리지 주식 ETF들의 합산 평가액 비중이 전체 자산의 15%를 초과하면 재검토한다. | D-042의 기준 비율을 확정했다. 실효 주식 노출 70% 기준과 별도로 적용하며 재검토 후 근거를 기록하면 초과 편입할 수 있다. | [자산배분 조항 초안](../reports/policies/ai-berkshire-primary/asset-allocation-draft.md) |
 | D-044 | 사용자 정책 초안 선택 · 2026-11-29 | 네 자산 각 25%의 전체 성과 벤치마크에 연 1회 리밸런싱을 적용한다. | 연간·월말 이격도 방식을 비교한 후 사용자가 초안에 연간 방식을 선택했다. 12월 말 평가 후 다음 해 첫 공통 가격 관측일 종가로 기준 비중을 복원한다. | [전략 평가 조항](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) · [비교 연구 #148](https://github.com/Junghyun99/ai-berkshire-fork/pull/148) |
+| D-045 | 사용자 정책 초안 선택 · 2026-11-29 | 벤치마크의 S&P 500과 IEF는 달러 환노출로 평가한다. | 사용자 답변 “환노출로 승인한다”. 두 자산의 달러 기준 총수익률에 같은 기간 원·달러 환율 변동을 반영해 원화 성과를 산출한다. | [전략 평가 조항](../reports/policies/ai-berkshire-primary/strategy-evaluation-draft.md) |
 
 ## 기록 변경 규칙
 
