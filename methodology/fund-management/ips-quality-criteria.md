@@ -2,7 +2,7 @@
 
 - 작성일: 2026-10-28
 - 성격: **방법론 초안**. 평가 규칙은 아직 코드로 구현되지 않았고 실제 사용자 정책에도 적용되지 않았다.
-- 참조: `research/phase1-1-investment-policy-methodology.md`, `methodology/fund-management/architecture.md`.
+- 참조: `methodology/research/phase1-1-investment-policy-methodology.md`, `methodology/fund-management/architecture.md`.
 - 산출물: [investment-policy-template.md](investment-policy-template.md)
 
 ## 1. 평가 목적 및 대상

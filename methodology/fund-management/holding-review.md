@@ -33,4 +33,4 @@
 
 사후에는 같은 보유 상태에서 아무 변경 없이 유지한 대조군과 선택안을 비교한다. 추가·축소한 물량, 현금수익, 거래비용, 배당을 포함해 차이를 측정하고 하락 방어가 목적이었다면 해당 구간의 손실도 함께 본다. 이번 비교가 검증하는 것은 조건별 판단의 일관성이다. 실제 성과 측정은 후속 관측 과제다.
 
-[시나리오 검산](../../reports/integration/20261128-holding-review/test_cases.py) · [첫 편입액 연구 #131](https://github.com/Junghyun99/ai-berkshire-fork/pull/131) · [동시 후보 배정 #132](https://github.com/Junghyun99/ai-berkshire-fork/pull/132)
+[시나리오 검산](../ref/integration/20261128-holding-review/test_cases.py) · [첫 편입액 연구 #131](https://github.com/Junghyun99/ai-berkshire-fork/pull/131) · [동시 후보 배정 #132](https://github.com/Junghyun99/ai-berkshire-fork/pull/132)

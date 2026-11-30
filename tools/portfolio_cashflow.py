@@ -2,7 +2,7 @@
 """Research arithmetic on a pre-consolidated, single-currency portfolio.
 
 This is not an account ledger, provenance authenticator, or trading engine.
-See research/phase2-4-cashflow-core.md for the deliberately narrower input.
+See methodology/research/phase2-4-cashflow-core.md for the deliberately narrower input.
 """
 import argparse
 from datetime import date, datetime, timezone

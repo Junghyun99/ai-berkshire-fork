@@ -10,8 +10,10 @@ scripts. See the upstream repo if you need Codex support.)
 - `.claude/skills/<name>/SKILL.md`: Claude Code project skills (canonical
   workflows), loaded automatically when Claude Code runs in this repository.
 - `tools/*.py`: shared financial validation and data tools.
-- `reports/`: research outputs. Do not rewrite unrelated reports while changing
+- `reports/`: skill-generated research outputs. Do not rewrite unrelated reports while changing
   tooling or skills.
+- `methodology/research/`: fund-management research, design and implementation notes.
+- `methodology/ref/`: reports, data and verification scripts produced during methodology development.
 - `스크리닝/`: archived screening results (upstream author's output).
 - `실전기록/`: trading log kept for reference (upstream author's records).
 
@@ -48,10 +50,10 @@ scripts. See the upstream repo if you need Codex support.)
 Before modifying this repository from Work or another agent runtime, read:
 1. `CLAUDE.md` and this file (existing instructions remain in force).
 2. `docs/PROJECT_STATUS.md` for current PR dependencies, known incomplete tests, and source of truth.
-3. `docs/DECISIONS.md` for **user-confirmed** portfolio scope vs pending choices.
-4. `docs/ROADMAP.md` for the research/development sequence.
-5. `docs/DATA_SOURCES.md` for data provenance, live-download status, and return/FX quality rules.
-6. `reports/policies/ai-berkshire-primary/draft-v0.4-2026-10-28.md` for latest **DRAFT, NOT ACTIVE** investment policy.
+3. `methodology/README.md` for the current decision workflow. Record approved changes directly in the governing policy, methodology or operating instructions. In the PR, state what was approved and why.
+4. For follow-up asset allocation research, check the reopening conditions in `methodology/research/phase2-1-strategic-asset-allocation-methodology.md`.
+5. `methodology/research/phase2-2-saa-data-cma-design.md` for data-source selection and return/FX quality rules; follow its audit links for the inputs actually used.
+6. `methodology/ref/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md` for latest **DRAFT, NOT ACTIVE** investment policy.
 
 **Mandatory safety boundaries:** PR merge does not equal investment-policy approval; policy validators and the local registry are incomplete MVPs. Never infer successful tests from committed test files. Never invent actual financial data, backtest results, active policies, broker actions, or authenticated human approvals.
 
@@ -61,4 +63,4 @@ Before modifying this repository from Work or another agent runtime, read:
 
 정책 Skill의 주 실행 검증 환경은 Codex/Work다. `.claude/skills/investment-policy/SKILL.md`를 명시적으로 읽고 해당 참조·도구 계약에 따라 실행한다. Claude 전용 자동 로딩이 Codex에서 제공된다고 가정하지 않는다. 별도 복제 Skill이나 제거된 upstream 호환 계층을 재생성하지 않는다.
 
-검증 기록에는 합성 입력, 실제 Codex 산출물, CLI 출력/종료 코드와 확인된 실행 환경을 남긴다. Claude 자동 로딩·런타임 호환성은 별도 미검증이며 Codex 결과로 대체 인증하지 않는다. 상세 기준은 `methodology/fund-management/policy-workflow-validation.md`, 사용자 결정은 D-016을 참조한다.
+검증 기록에는 합성 입력, 실제 Codex 산출물, CLI 출력/종료 코드와 확인된 실행 환경을 남긴다. Claude 자동 로딩·런타임 호환성은 별도 미검증이며 Codex 결과로 대체 인증하지 않는다. 상세 기준은 `methodology/fund-management/policy-workflow-validation.md`를 참조한다.
