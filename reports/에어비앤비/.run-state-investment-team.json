@@ -31,8 +31,12 @@
       "attempts": 0
     },
     "view-munger": {
-      "status": "대기",
-      "attempts": 0
+      "status": "끝남",
+      "attempts": 0,
+      "finished": "2026-11-30 04:26:24",
+      "error": "",
+      "note": "",
+      "sha": "610cfc4ec693017a"
     },
     "view-lilu": {
       "status": "대기",
@@ -80,6 +84,7 @@
     "2026-11-30 04:18:03 done context",
     "2026-11-30 04:18:28 put factsheet",
     "2026-11-30 04:18:28 done factsheet",
-    "2026-11-30 04:25:24 done view-duan"
+    "2026-11-30 04:25:24 done view-duan",
+    "2026-11-30 04:26:24 done view-munger"
   ]
 }
