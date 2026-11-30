@@ -119,6 +119,6 @@ if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--inputs',type=Path,required=True)
     p.add_argument('--qa',type=Path,required=True)
-    p.add_argument('--baseline',type=Path,default=Path('reports/saa/20261030-defensive-mix/results-summary.json'))
+    p.add_argument('--baseline',type=Path,default=Path('methodology/ref/saa/20261030-defensive-mix/results-summary.json'))
     p.add_argument('--output',type=Path,required=True)
     a=p.parse_args();print(run(a.inputs,a.qa,a.baseline,a.output)['baseline_check'])

@@ -26,11 +26,11 @@
 
 첫 희망액이 기업별 확신도와 하방 위험을 이미 반영한다면 비례 배정을 비교 기준으로 둔다. 균등 배정은 후보 간 비중 차이를 작게 두는 쪽의 대조군이다. 순위 배정에서는 같은 시각의 근거로 왜 C가 먼저인지 기록한다. 희망액에 이미 사용한 확신도를 우선순위에도 적용하면 같은 판단을 두 번 반영하므로 각각의 근거를 명시한다. 배정 후 동일 수요·고객에 대한 공통 노출이 허용 범위를 벗어나면 그 안을 그대로 채택하지 않고 감액 또는 잔여 현금 보유를 별도 안으로 기록한다. 부족액을 매도로 충당하는 대안은 [재원 검토](replacement-funding.md)를 따른다.
 
-[원장에 대한 실제 동시 편입 점검](../../reports/integration/20261127-simultaneous-entry/README.md)에서는 ADBE·NFLX가 한날 체크리스트를 통과했으나 두 기업의 매수 조건이 그 시점에 함께 충족됐다는 근거는 확인하지 못했다. 이번 비교는 가상 배정이며 최적 방식을 정하지 않는다. 실제 검증 시 후보·순위·현금·비용을 먼저 고정하고, 뒤에 관측한 총수익으로 세 방식의 손익 차이, 배정하지 않은 후보의 기회비용, 집중도와 하락 손실을 비교한다.
+[원장에 대한 실제 동시 편입 점검](../ref/integration/20261127-simultaneous-entry/README.md)에서는 ADBE·NFLX가 한날 체크리스트를 통과했으나 두 기업의 매수 조건이 그 시점에 함께 충족됐다는 근거는 확인하지 못했다. 이번 비교는 가상 배정이며 최적 방식을 정하지 않는다. 실제 검증 시 후보·순위·현금·비용을 먼저 고정하고, 뒤에 관측한 총수익으로 세 방식의 손익 차이, 배정하지 않은 후보의 기회비용, 집중도와 하락 손실을 비교한다.
 
 계산은 분할 가능한 금액을 전제한다. 원 단위·정수주 반올림과 주문 처리는 범위 밖이다. 저장소 루트에서 재현한다.
 
 ```sh
-python3 reports/integration/20261128-simultaneous-sizing/compare.py
-python3 -m unittest discover -s reports/integration/20261128-simultaneous-sizing
+python3 methodology/ref/integration/20261128-simultaneous-sizing/compare.py
+python3 -m unittest discover -s methodology/ref/integration/20261128-simultaneous-sizing
 ```

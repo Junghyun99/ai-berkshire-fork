@@ -3,7 +3,7 @@
 - 작성일: 2026-10-28
 - 상태: **데이터 파이프라인 초안 및 오프라인 계산 MVP**. 실제 시세 다운로드/기대수익률 확정/백테스트 **미실시**.
 - 상위 문서: `research/phase2-1-strategic-asset-allocation-methodology.md`
-- 정책 입력: `reports/policies/ai-berkshire-primary/draft-v0.4-2026-10-28.md` (DRAFT; 실제 운용 승인 아님)
+- 정책 입력: `methodology/ref/policies/ai-berkshire-primary/draft-v0.4-2026-10-28.md` (DRAFT; 실제 운용 승인 아님)
 - 목표: 동일한 검증된 시장 데이터로 MVO, 최소분산, 리스크 패리티, 고정 비중 모델을 비교하도록 **재현 가능한 데이터 계약과 통계 산출 과정**을 정한다.
 
 ## 1. 데이터 파이프라인
@@ -62,7 +62,7 @@ Yahoo Adjusted Close는 배당·분할을 반영하지만, 지수의 Gross TR과
 
 **출처 채택 규칙:** (a) 지수 정의와 수익·배당 처리 확인, (b) 라이선스/재배포 가능 여부 확인, (c) 자료 개정 정책, (d) 기준일 접근 가능성. 공식 출처에 접근 못 하면 대체 근거와 품질 등급을 남긴다.
 
-가능하면 15~20년의 일별 원본을 확보해 공통 월말 수익률로 변환한다. 원본 스냅샷에는 제공사·계열 식별자·단위·수집 시각·이용 조건·SHA-256을 남긴다. 실제 사용한 자료의 기간과 품질, 원본 manifest는 [자산별 자료 감사](../reports/saa/20261031-data-audit/README.md)에서 확인한다. 한국 10년 국고채를 갱신할 때는 [KIS 지수 계열 식별 근거](../reports/saa/20261129-ktb-cma/README.md)와 [148070 월말 대조](../reports/saa/20261129-ktb-proxy-check/README.md)를 참조한다.
+가능하면 15~20년의 일별 원본을 확보해 공통 월말 수익률로 변환한다. 원본 스냅샷에는 제공사·계열 식별자·단위·수집 시각·이용 조건·SHA-256을 남긴다. 실제 사용한 자료의 기간과 품질, 원본 manifest는 [자산별 자료 감사](../methodology/ref/saa/20261031-data-audit/README.md)에서 확인한다. 한국 10년 국고채를 갱신할 때는 [KIS 지수 계열 식별 근거](../methodology/ref/saa/20261129-ktb-cma/README.md)와 [148070 월말 대조](../methodology/ref/saa/20261129-ktb-proxy-check/README.md)를 참조한다.
 
 ## 4. 표준 데이터 계약
 

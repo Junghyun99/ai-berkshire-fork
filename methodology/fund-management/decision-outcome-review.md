@@ -7,7 +7,7 @@ Phase 4 사후 검증 기준 v1.0 · 2026-11-29 확정. 평가 단위는 특정 
 3. **관측과 모의 편입 규칙을 명시한다.** 종가로 판정했다면 이후 거래 가능 가격을 사용하고 진입 가격 제한을 재확인한다. 다음 날 갭으로 제한을 넘으면 그 가격으로 편입하지 않는다. 사전 지정가의 장중 체결과 종가 확인 후 다음 시가 편입은 별도 시나리오다.
 4. **평가 목적과 기간을 고정한다.** 배당 포함 총수익·현금이자·양방향 거래비용·환율 처리, 위험 축소 목적이면 하락 구간의 손실 차이도 기록한다. 가격만 확보된 경우 가격수익으로 표시한다. 소급 분석에서 설정한 규칙과 종료일을 사전등록된 실험으로 표시하지 않는다. 한 건의 단기 결과로 전략 전체의 Sharpe·Sortino를 추정하지 않는다.
 
-[첫 사례와 재현 코드](../../reports/integration/20261128-adbe-entry-audit/README.md)
+[첫 사례와 재현 코드](../ref/integration/20261128-adbe-entry-audit/README.md)
 
 ## 판단을 남길 때
 
@@ -39,6 +39,6 @@ Phase 4 사후 검증 기준 v1.0 · 2026-11-29 확정. 평가 단위는 특정 
 
 판정 근거에는 실제 공시일·관측일·보고서 버전을 연결한다. 예정 사건이 아직 오지 않았다면 중간 기록으로 둔다. 기한이 끝나도 자료가 없으면 ‘유보’로 종료할 수 있다. 새 증거가 나오면 일자와 근거를 추가해 재검토 이력을 보존한다.
 
-**적용 예.** [Adobe 매수](../../reports/integration/20261128-adbe-entry-audit/README.md)는 진입 가격과 사업 가이던스를 서로 다른 시점에 확인한다. [Netflix 관망](../../reports/integration/20261128-nflx-wait/README.md)은 구판의 대기 조건과 즉시 편입을 같은 기간에 대조한다. [Microsoft 축소](../../reports/integration/20261128-msft-trim-audit/README.md)는 줄인 물량을 계속 보유한 경우와, [Microsoft→Adobe 교체](../../reports/integration/20261128-msft-adbe-switch/README.md)는 기존 보유·축소 후 현금과 비교한다. 이미 사용한 축소 차수는 교체 재원으로 다시 쓸 수 없다.
+**적용 예.** [Adobe 매수](../ref/integration/20261128-adbe-entry-audit/README.md)는 진입 가격과 사업 가이던스를 서로 다른 시점에 확인한다. [Netflix 관망](../ref/integration/20261128-nflx-wait/README.md)은 구판의 대기 조건과 즉시 편입을 같은 기간에 대조한다. [Microsoft 축소](../ref/integration/20261128-msft-trim-audit/README.md)는 줄인 물량을 계속 보유한 경우와, [Microsoft→Adobe 교체](../ref/integration/20261128-msft-adbe-switch/README.md)는 기존 보유·축소 후 현금과 비교한다. 이미 사용한 축소 차수는 교체 재원으로 다시 쓸 수 없다.
 
 **Phase 4 연구 종료.** 위 기록 항목·대조군·판정·유보 기준을 v1.0으로 사용한다. 이후에는 지정 사건이 도래한 원장 판단에 적용한다. 같은 누락이나 판정 충돌이 반복될 때 해당 기준만 개정한다. 원장 전체의 장기 성과 확정이나 추가 진입 전략 실험은 이 단계의 완료 조건에 포함하지 않는다.
