@@ -13,7 +13,7 @@ $ARGUMENTS 를 바탕으로 투자정책서(IPS)를 작성·검토·개정한다
 2. `methodology/fund-management/investment-policy-template.md` — 정책 표준 양식
 3. `methodology/fund-management/ips-quality-criteria.md` — 품질 5차원, G01–G12 차단 조건
 4. `methodology/fund-management/ips-lifecycle.md` — 작성·검토·승인·개정 흐름
-5. `research/phase1-1-investment-policy-methodology.md` — IPS 구성요소 연구 및 기관 사례
+5. `methodology/research/phase1-1-investment-policy-methodology.md` — IPS 구성요소 연구 및 기관 사례
 
 해당 참조가 없거나 상충되면 임의 기준을 생성하지 말고 **누락/충돌을 명시**한다. 기존 `portfolio-review` 또는 `position_plan.py`의 권장 비중을 승인된 정책으로 복사하지 않는다.
 

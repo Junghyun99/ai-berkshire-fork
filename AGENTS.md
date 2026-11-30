@@ -12,6 +12,7 @@ scripts. See the upstream repo if you need Codex support.)
 - `tools/*.py`: shared financial validation and data tools.
 - `reports/`: skill-generated research outputs. Do not rewrite unrelated reports while changing
   tooling or skills.
+- `methodology/research/`: fund-management research, design and implementation notes.
 - `methodology/ref/`: reports, data and verification scripts produced during methodology development.
 - `스크리닝/`: archived screening results (upstream author's output).
 - `실전기록/`: trading log kept for reference (upstream author's records).
@@ -50,8 +51,8 @@ Before modifying this repository from Work or another agent runtime, read:
 1. `CLAUDE.md` and this file (existing instructions remain in force).
 2. `docs/PROJECT_STATUS.md` for current PR dependencies, known incomplete tests, and source of truth.
 3. `methodology/README.md` for the current decision workflow. Record approved changes directly in the governing policy, methodology or operating instructions. In the PR, state what was approved and why.
-4. For follow-up asset allocation research, check the reopening conditions in `research/phase2-1-strategic-asset-allocation-methodology.md`.
-5. `research/phase2-2-saa-data-cma-design.md` for data-source selection and return/FX quality rules; follow its audit links for the inputs actually used.
+4. For follow-up asset allocation research, check the reopening conditions in `methodology/research/phase2-1-strategic-asset-allocation-methodology.md`.
+5. `methodology/research/phase2-2-saa-data-cma-design.md` for data-source selection and return/FX quality rules; follow its audit links for the inputs actually used.
 6. `methodology/ref/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md` for latest **DRAFT, NOT ACTIVE** investment policy.
 
 **Mandatory safety boundaries:** PR merge does not equal investment-policy approval; policy validators and the local registry are incomplete MVPs. Never infer successful tests from committed test files. Never invent actual financial data, backtest results, active policies, broker actions, or authenticated human approvals.

@@ -1,7 +1,7 @@
 # Phase 2-4 — 현금흐름·TWR/MWR 계약 초안
 
 2026-11-01 KST · DESIGN_DRAFT / RESEARCH_ONLY · 실제 현금흐름 엔진 미구현.
-선행: #73 [미결 선택 목록](../methodology/ref/policies/decisions-20261101/README.md), [평가계획](../methodology/ref/saa/20261101-evaluation-plan/README.md).
+선행: #73 [미결 선택 목록](../ref/policies/decisions-20261101/README.md), [평가계획](../ref/saa/20261101-evaluation-plan/README.md).
 IPS v0.4 DRAFT 유지. 이 설계의 병합은 정책 선택·활성화나 주문 승인이 아니다.
 
 ## 1. 범위·근거와 기존 엔진
@@ -78,7 +78,7 @@ IPS v0.4 DRAFT 유지. 이 설계의 병합은 정책 선택·활성화나 주�
 
 ## 7. 회귀 사례와 종료 기준
 
-[합성 산술 검증](../methodology/ref/saa/20261101-cashflow-contract/verify_examples.py)은 외부 시세·실계좌 없이 아래 식을 독립 계산한다. 미래 엔진 테스트 통과나 성과를 의미하지 않는다.
+[합성 산술 검증](../ref/saa/20261101-cashflow-contract/verify_examples.py)은 외부 시세·실계좌 없이 아래 식을 독립 계산한다. 미래 엔진 테스트 통과나 성과를 의미하지 않는다.
 
 | 사례 | 기대 결과 / 후속 엔진 검증 |
 | --- | --- |
