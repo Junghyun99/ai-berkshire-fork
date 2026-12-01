@@ -9,11 +9,10 @@ $ARGUMENTS 를 바탕으로 투자정책서(IPS)를 작성·검토·개정한다
 
 ## 필수 참조(순서)
 
-1. `methodology/fund-management/architecture.md` — Research / Proposal / Approval 구분
-2. `methodology/fund-management/investment-policy-template.md` — 정책 표준 양식
-3. `methodology/fund-management/ips-quality-criteria.md` — 품질 5차원, G01–G12 차단 조건
-4. `methodology/fund-management/ips-lifecycle.md` — 작성·검토·승인·개정 흐름
-5. `methodology/research/phase1-1-investment-policy-methodology.md` — IPS 구성요소 연구 및 기관 사례
+1. `methodology/00-decision-authority.md` — 정책·제안·승인 권한과 판단 근거
+2. `methodology/01-investment-policy.md` — 정책 작성 항목, 품질 진단, G01–G12, 승인·개정 절차
+
+기관 사례와 설계 근거가 필요할 때는 `methodology/research/phase1-1-investment-policy-methodology.md`를 참조한다.
 
 해당 참조가 없거나 상충되면 임의 기준을 생성하지 말고 **누락/충돌을 명시**한다. 기존 `portfolio-review` 또는 `position_plan.py`의 권장 비중을 승인된 정책으로 복사하지 않는다.
 
@@ -46,17 +45,17 @@ $ARGUMENTS 를 바탕으로 투자정책서(IPS)를 작성·검토·개정한다
 3. **수익·평가**: 필수 수익요구 vs 희망 수익, 벤치마크(통화·총수익·기간 포함)는?
 4. **위험**: 재정적 **감수 능력(capacity)**과 심리적 **감수 의향(willingness)**을 구분할 자료는? 변동성·손실·유동성·레버리지 제한은?
 5. **투자 가능 범위**: 자산군·시장, 금지 자산, 세금/계좌 제약, 환노출 원칙은?
-6. **집중도·자산배분**: 종목/산업/국가 비중과 분모, SAA 목표 및 밴드는 정해졌는가? 정해지지 않았으면 Phase 2 입력으로 보류한다.
+6. **집중도·자산배분**: 종목/산업/국가 비중과 분모, SAA 목표 및 밴드는 정해졌는가? 미정과 고정 목표를 두지 않기로 한 결정을 구분한다.
 7. **거버넌스**: 사용자 승인, 리뷰 주기, 수정/중지 사유, 기록 보관 원칙은?
 
 ### 2. 초안 생성
 
-- 반드시 `investment-policy-template.md`의 12개 정책 영역을 빠짐없이 반영한다.
+- `methodology/01-investment-policy.md`의 「정책 초안 작성」에 명시된 항목을 모두 반영한다.
 - 확정되지 않은 필드는 `TBD`로 표기하고 **누가/무슨 근거로 결정해야 하는지** 적는다.
 - 객관적 사실/사용자 선택/AI 제안/추정치의 출처를 구분한다.
 - 정책의 최대 비중·수익률·MDD·자산배분 수치 등을 **AI가 임의 승인값으로 채우지 않는다**.
 - `status: draft`, `approval: none`으로 표시한다. 정책 버전과 데이터 기준일을 명시한다.
-- SAA 비중이 미정인 경우 Phase 2 결정 과제로 표시한다. 합계가 100%가 아니면 미완성 상태를 유지한다.
+- SAA 목표 비중이 미정이면 Phase 2 결정 과제로 표시한다. 고정 목표를 두지 않는 정책은 그 결정을 기록하고 G06 검사의 제약을 보고한다. 임의 비중이나 벤치마크 비중으로 채우지 않는다.
 - AI는 투자 목표 간 상충관계를 설명하되 **투자자의 결정을 대신하지 않는다**.
 
 ### 3. 품질 진단
@@ -92,7 +91,7 @@ $ARGUMENTS 를 바탕으로 투자정책서(IPS)를 작성·검토·개정한다
 출력 문서에 아래를 포함한다.
 
 1. 정책 ID, 적용 범위, 상태 DRAFT, 버전, 작성일
-2. IPS 12개 항목 및 미확정 항목 목록
+2. 1단계 본문의 정책 작성 항목 및 미확정 항목 목록
 3. 수익·위험 목표 간 충돌/가정/검증 근거
 4. 품질 5차원 점수 및 G01–G12 예비 판정
 5. 결정이 필요한 항목·담당자·후속 검토 권고
@@ -115,14 +114,14 @@ $ARGUMENTS 를 바탕으로 투자정책서(IPS)를 작성·검토·개정한다
 
 주 실행 검증 환경은 Codex/Work다(D-016). Codex에서는 이 파일과 필수 참조를 명시적으로 읽고 동일 도구를 호출한다. Claude 자동 로딩 여부는 별도 검증 항목이며 Codex 결과로 보증하지 않는다.
 
-현재 도구의 입력 계약은 `methodology/fund-management/policy-gate-implementation.md`, 등록 경계는 `methodology/fund-management/policy-registry-integrity.md`, 시나리오는 `methodology/fund-management/policy-workflow-validation.md`를 참조한다.
+아래 명령은 저장소 루트에서 실행한다. 도구의 상세 입력 계약은 `methodology/fund-management/policy-gate-implementation.md`, 등록 경계는 `methodology/fund-management/policy-registry-integrity.md`, 시나리오는 `methodology/fund-management/policy-workflow-validation.md`를 참조한다.
 
 - Markdown IPS를 Validator가 직접 읽는 것으로 가정하지 않는다. 사용자 확인값을 JSON으로 옮길 때 출처를 유지하고 미정 값은 누락/TBD로 남긴다. 검사 통과를 위해 승인자·승인시각·사람 검토·자료 출처를 생성하거나 draft를 active로 바꾸지 않는다.
-- JSON이 준비되면 `python3 ~/ai-berkshire/tools/policy_validator.py policy --policy <정책.json>`으로 검사하고 종료 코드(0/2), `result`, `errors`, `gates`, `scope`, `approval_granted`를 기록한다. PASS는 기계적 계약 통과이며 사람의 승인이나 외부 자료 인증이 아니다.
+- JSON이 준비되면 `python3 tools/policy_validator.py policy --policy <정책.json>`으로 검사하고 종료 코드(0/2), `result`, `errors`, `gates`, `scope`, `approval_granted`를 기록한다. PASS는 기계적 계약 통과이며 사람의 승인이나 외부 자료 인증이 아니다.
 - 결과에 **자료/정책 보완 필요**(누락 필드·자료·배분 모순 등)와 **사용자 결정/승인 필요**(한도 선택·G12 판단·승인 기록 등)를 별도 항목으로 적는다. 둘은 동시에 해당할 수 있다. G01/G09 같은 게이트에도 여러 원인이 있으므로 번호만으로 분류하지 말고 실제 오류를 인용한다. `approval_granted=false`는 어떤 경우에도 유지한다.
 - 일반 Skill 실행에서는 Registry 등록을 호출하지 않는다. 합성 통합 테스트만 별도 임시 디렉터리에서 `--research-only`와 고유 `event_id`를 사용한다. 반환된 `research_active`는 운용 정책이 아니며 제안 검증에서도 차단되어야 한다. 실제 사용자 정책이나 승인 이벤트를 합성하지 않는다.
 - 기존 연구 Registry의 상태 조회는 `show`/`audit`로 수행한다. 사본 불일치가 있으면 원인·복구 필요를 보고한다. `active.json` 파일명만으로 ACTIVE를 추정하지 않는다.
-- 제안의 기계적 검사에는 `python3 ~/ai-berkshire/tools/policy_validator.py proposal --policy <정책.json> --portfolio <스냅샷.json> --proposal <제안.json>`을 사용한다. 정책 버전·스냅샷 불일치나 DRAFT 차단을 우회하지 않는다.
+- 제안의 기계적 검사에는 `python3 tools/policy_validator.py proposal --policy <정책.json> --portfolio <스냅샷.json> --proposal <제안.json>`을 사용한다. 정책 버전·스냅샷 불일치나 DRAFT 차단을 우회하지 않는다.
 - Python 계약 테스트, Work CLI 실행, 실제 Claude Skill 실행의 결과를 구분한다. CLI 통과를 Skill 런타임 검증 완료로 기록하지 않는다.
 
 확인할 대표 사례: 미확정 투자기간, 목표 비중 합계 오류, 종목 비중 분모 누락, 정책 리스크 한도와 `position_plan.py` 10% 기본값 충돌, 무단 ACTIVE 선언, 기존 보고서 라벨 유지.
