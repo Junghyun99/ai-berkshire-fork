@@ -11,7 +11,7 @@
 ## 재현
 
 ```bash
-python3 tools/quality_screen_us.py --universe "스크리닝/나스닥100-후보풀/universe-20261119.json" --as-of 2026-11-20   --overrides "스크리닝/나스닥100-후보풀/overrides-20261120.json"
+python3 tools/quality_screen_us.py --universe "screening/나스닥100-후보풀/universe-20261119.json" --as-of 2026-11-20   --overrides "screening/나스닥100-후보풀/overrides-20261120.json"
 ```
 
 - [`universe-20261119.json`](universe-20261119.json): 결과 보고서 요약표의 101종목이다. 원 출처는 Nasdaq API로 2026-11-19에 조회했다. Nasdaq API는 자동 요청을 막고 위키백과 나스닥100 문서에는 구성종목표가 없어서, 도구는 지수를 직접 조회하지 않고 이 파일을 쓴다.
