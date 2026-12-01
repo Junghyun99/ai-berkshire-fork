@@ -128,6 +128,10 @@ reports/{회사명}/
 
 ## 작업 범위와 검증
 
+- 현재 진행 상황은 [프로젝트 현황](docs/PROJECT_STATUS.md), 투자 방법론과 정책 초안은 [방법론 목차](methodology/README.md)에서 확인한다.
+- 투자정책 활성화에는 사용자의 별도 승인이 필요하다. 승인된 변경은 해당 정책·방법론·운영 지침에 반영하고, PR에 승인 내용과 근거를 기록한다.
+- 금융 데이터와 백테스트 결과에는 출처와 기준 시점을 적는다. 테스트는 실행한 항목과 결과를 기록하고 미검증 사항을 표시한다. 정책 활성화·거래 실행·사용자 승인은 확인한 기록에 근거해 보고한다.
+- 기존 스킬과 보고서 라벨, Python 인터페이스의 호환성을 유지한다.
 - 요청한 스킬·도구·스크립트·문서 범위에서 작업하고 기존 보고서는 해당 보고서의 수정을 요청받았을 때만 편집한다.
 - 스킬 원본은 `.claude/skills/<name>/SKILL.md`이다. 새 스킬을 추가할 때는 Codex가 발견할 수 있도록 `.agents/skills/<name>`에서 `../../.claude/skills/<name>`로 상대 심볼릭 링크를 건다.
 - 문서에 쓰인 `~/ai-berkshire/tools/...` 경로와의 호환성을 유지한다.
@@ -136,6 +140,7 @@ reports/{회사명}/
 
 ## GitHub 작업
 
+- 변경 목적별로 PR을 구성하고, 선행 PR이 있으면 수정·병합 전에 GitHub에서 현재 상태를 확인한다.
 - 로컬 클론 경로: `~/ai-berkshire/`
 - 원격 저장소: `https://github.com/Junghyun99/ai-berkshire-fork.git`
 - 푸시 전 먼저 `git pull --rebase origin main` (원격에 새 커밋이 있을 수 있음)
@@ -160,20 +165,7 @@ git push origin main
 - PER/ROE 등 지표는 tools/financial_rigor.py 로 정밀 계산
 - 보고서 작성 완료 후 GitHub 푸시 여부를 능동적으로 질문
 
-## ChatGPT Work Handoff (2026-10-29)
-
-Before modifying this repository from Work or another agent runtime, read:
-1. `docs/PROJECT_STATUS.md` for current PR dependencies, known incomplete tests, and source of truth.
-2. `methodology/README.md` for the current decision workflow. Record approved changes directly in the governing policy, methodology or operating instructions. In the PR, state what was approved and why.
-3. For follow-up asset allocation research, check the reopening conditions in `methodology/research/phase2-1-strategic-asset-allocation-methodology.md`.
-4. `methodology/research/phase2-2-saa-data-cma-design.md` for data-source selection and return/FX quality rules; follow its audit links for the inputs actually used.
-5. `methodology/ref/policies/ai-berkshire-primary/draft-v0.5-2026-11-29.md` for latest **DRAFT, NOT ACTIVE** investment policy.
-
-**Mandatory safety boundaries:** PR merge does not equal investment-policy approval; policy validators and the local registry are incomplete MVPs. Never infer successful tests from committed test files. Never invent actual financial data, backtest results, active policies, broker actions, or authenticated human approvals.
-
-**Stacked research PRs:** #37 → #38 → #39. Verify each current PR state in GitHub before merging, retargeting, or editing. Use one PR per coherent change and include exact test results, citations, as-of timestamps, and unresolved limitations. Preserve existing `.claude/skills`, report labels, and Python interfaces.
-
-## Codex/Work 정책 Skill 실행 (2026-10-31 사용자 승인)
+## 투자정책 스킬 실행·검증
 
 정책 Skill의 주 실행 검증 환경은 Codex/Work다. `.claude/skills/investment-policy/SKILL.md`를 명시적으로 읽고 해당 참조·도구 계약에 따라 실행한다. Claude 전용 자동 로딩이 Codex에서 제공된다고 가정하지 않는다. 별도 복제 Skill이나 제거된 upstream 호환 계층을 재생성하지 않는다.
 
