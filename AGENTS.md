@@ -10,7 +10,7 @@ scripts. See the upstream repo if you need Codex support.)
 - `.claude/skills/<name>/SKILL.md`: Claude Code project skills (canonical
   workflows), loaded automatically when Claude Code runs in this repository.
 - `tools/*.py`: shared financial validation and data tools.
-- `reports/`: skill-generated research outputs. Do not rewrite unrelated reports while changing
+- `reports/`: stock review reports. Store methodology documents and investment-policy outputs under `methodology/`. Do not rewrite unrelated reports while changing
   tooling or skills.
 - `methodology/research/`: fund-management research, design and implementation notes.
 - `methodology/ref/`: reports, data and verification scripts produced during methodology development.

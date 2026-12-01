@@ -20,9 +20,9 @@ $ARGUMENTS 를 바탕으로 투자정책서(IPS)를 작성·검토·개정한다
 
 | 요청 | 작업 | 스킬 실행으로 새로 작성하는 파일 (저장소 루트 기준) |
 | --- | --- | --- |
-| `초안 작성` / `새 정책` | 사용자 목표와 제약 인터뷰 후 DRAFT 문서 생성 | `reports/policies/{policy_id}/draft-{date}.md` |
-| `정책 검토 <파일>` | 기존 IPS의 누락·모순·검증 불가능 항목 평가 | `reports/policies/{policy_id}/review-{date}.md` |
-| `정책 개정 <파일>` | 이전 정책을 보존한 채 차이·영향·개정 사유 정리 | `reports/policies/{policy_id}/revision-draft-{date}.md` |
+| `초안 작성` / `새 정책` | 사용자 목표와 제약 인터뷰 후 DRAFT 문서 생성 | `methodology/ref/policies/{policy_id}/draft-{date}.md` |
+| `정책 검토 <파일>` | 기존 IPS의 누락·모순·검증 불가능 항목 평가 | `methodology/ref/policies/{policy_id}/review-{date}.md` |
+| `정책 개정 <파일>` | 이전 정책을 보존한 채 차이·영향·개정 사유 정리 | `methodology/ref/policies/{policy_id}/revision-draft-{date}.md` |
 | `상태 확인` | 보유 문서의 작성/승인 **기록 유무만** 확인 | 필요시 검토 요약 |
 
 정책 ID는 파일 경로에 안전한 문자열로 정규화하고, 기존 파일에 무단 덮어쓰지 않는다. 파일을 저장하더라도 **승인된 ACTIVE 정책이 생성되는 것은 아니다**.
