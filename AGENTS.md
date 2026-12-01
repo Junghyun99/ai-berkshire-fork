@@ -129,7 +129,8 @@ reports/{회사명}/
 ## 작업 범위와 검증
 
 - 요청한 스킬·도구·스크립트·문서 범위에서 작업하고 기존 보고서는 해당 보고서의 수정을 요청받았을 때만 편집한다.
-- 스킬 원본은 `.claude/skills/<name>/SKILL.md`이다. 문서에 쓰인 `~/ai-berkshire/tools/...` 경로와의 호환성을 유지한다.
+- 스킬 원본은 `.claude/skills/<name>/SKILL.md`이다. 새 스킬을 추가할 때는 Codex가 발견할 수 있도록 `.agents/skills/<name>`에서 `../../.claude/skills/<name>`로 상대 심볼릭 링크를 건다.
+- 문서에 쓰인 `~/ai-berkshire/tools/...` 경로와의 호환성을 유지한다.
 - 시가총액·가치평가·출처 간 수치 대조·시나리오 분석에는 `python3 tools/financial_rigor.py ...`를 사용한다. 발행 전에는 `python3 tools/report_audit.py ...`로 감사한다.
 - 결론의 신뢰도가 낮거나 자료·출처가 부족하면 표시한다. 이 프로젝트의 목적은 학습과 리서치다.
 
