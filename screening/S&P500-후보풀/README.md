@@ -11,7 +11,7 @@ S&P500 구성종목 503개(위키백과 구성종목표, 2026-11-20 조회 — �
 ## 재현
 
 ```bash
-python3 tools/quality_screen_us.py --index SP500 --as-of 2026-11-20 --overrides "스크리닝/S&P500-후보풀/overrides-20261120.json"
+python3 tools/quality_screen_us.py --index SP500 --as-of 2026-11-20 --overrides "screening/S&P500-후보풀/overrides-20261120.json"
 ```
 
 [`overrides-20261120.json`](overrides-20261120.json)에는 결과 보고서에서 근거를 밝힌 수작업 판단을 모아 두었다.

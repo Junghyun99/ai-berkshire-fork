@@ -7,9 +7,9 @@
 사용법:
     python3 tools/quality_screen_us.py AAPL MSFT COST                    # 개별 종목
     python3 tools/quality_screen_us.py --index SP500                     # S&P500 구성종목(위키백과 표)
-    python3 tools/quality_screen_us.py --universe 스크리닝/나스닥100-후보풀/universe-20261119.json --json out.json
+    python3 tools/quality_screen_us.py --universe screening/나스닥100-후보풀/universe-20261119.json --json out.json
                                                                          # 구성종목 파일(나스닥100 등), 판정 전체 JSON 저장
-    python3 tools/quality_screen_us.py --index SP500 --overrides 스크리닝/S&P500-후보풀/overrides-20261120.json
+    python3 tools/quality_screen_us.py --index SP500 --overrides "screening/S&P500-후보풀/overrides-20261120.json"
     python3 tools/quality_screen_us.py AAPL --as-of 2024-12-31           # 그 날까지 공시된 값만(시점 통제)
 
 지표 정의는 quality_screen_kr.py 문서와 같다(① 10년 ROE, ② 5년 누적 FCF, ③ 최신 연도 이자보상, ④ 10년 매출총이익률,
@@ -384,7 +384,7 @@ def main():
     p = argparse.ArgumentParser(description="미국 상장사 부실기업 스크리닝(7지표, SEC EDGAR XBRL 원본).")
     p.add_argument("tickers", nargs="*", help="티커(여러 개)")
     p.add_argument("--index", default="", help="SP500(위키백과 구성종목표)")
-    p.add_argument("--universe", default="", help="구성종목 JSON 파일(예: 나스닥100 — 스크리닝/나스닥100-후보풀/universe-*.json)")
+    p.add_argument("--universe", default="", help="구성종목 JSON 파일(예: 나스닥100 — screening/나스닥100-후보풀/universe-*.json)")
     p.add_argument("--as-of", default="", help="이 날짜(YYYY-MM-DD)까지 공시된 값만 사용(기본: 오늘)")
     p.add_argument("--overrides", default="", help="수작업 판단 JSON 경로")
     p.add_argument("--json", default="", help="판정 전체를 저장할 JSON 경로")
