@@ -53,7 +53,7 @@ reports/
 | /investment-checklist | `{회사명}-checklist-{YYYYMMDD}.md` | `reports/텐센트/텐센트-checklist-20260408.md` |
 | /industry-research | `{산업명}-industry-{YYYYMMDD}.md` (루트) | `reports/원전-industry-20260409.md` |
 | /industry-funnel | `{산업명}-funnel-{YYYYMMDD}.md` (루트) | `reports/AI컴퓨팅-funnel-20260509.md` |
-| /quality-screen | `{대상}-스크리닝-{YYYYMMDD}.md` (`screening/` 디렉토리) | `screening/A주-후보풀/去劣筛选结果-20260517.md` |
+| /quality-screen | `{대상}-스크리닝-{YYYYMMDD}.md` (`screening/` 디렉토리) | `screening/KOSPI200-후보풀/KOSPI200-부실배제결과-20261031.md` |
 | /private-company-research | `{회사명}-private-{YYYYMMDD}.md` | `reports/바이트댄스/바이트댄스-private-20260408.md` |
 | /earnings-review | `{회사명}-earnings-{기간}.md` | `reports/텐센트/텐센트-earnings-2025Q4.md` |
 | /earnings-team | `{회사명}/` 디렉토리에 4개 거장 관점 + 연구 초안 + 발행 아티클 + 독자 심사 | `reports/텐센트/텐센트-earnings-2025Q4.md` (발행 확정본) |
@@ -86,12 +86,11 @@ screening/
 ├── {대상}-후보풀/                        — 산업/시장 일괄 스크리닝 후보풀
 │   ├── README.md                         — 대상 명단 + 스크리닝 흐름
 │   ├── {섹터}.md                          — 섹터별 후보 리스트
-│   └── {대상}-去劣筛选결과-{YYYYMMDD}.md  — 1차 去劣(부실 배제) 결과
+│   └── {대상}-부실배제결과-{YYYYMMDD}.md  — 1차 부실 배제 결과
 ```
 
 파이프라인: **①부실 배제(quality-screen)** → ②통과 기업 심층연구(investment-research/investment-team) → ③밸류에이션 판단. 후보풀 안의 개별 종목 연구 파일(예: `{종목}-{코드}-研究.md`)은 investment-research 계열 산출물이다.
 
-참고: `screening/` 안의 기존 중국어 파일명(`去劣筛选`, `护城河低估值筛选` 등)은 업스트림 산출물이며, 새 스크리닝은 위 한국어 규칙을 따른다. `晨星护城河低估值筛选` 파일은 quality-screen이 아니라 Morningstar 데이터(`tools/morningstar_fair_value.py`) 기반 별도 스크리닝이다.
 
 ## /investment-team 파일 구조
 
