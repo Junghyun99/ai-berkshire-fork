@@ -1,0 +1,8 @@
+<!doctype html>
+<html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리서치 라이브러리 · AI Berkshire</title><link rel="stylesheet" href="style.css">
+<header><div class="bar"><a class="brand" href="./">AI Berkshire</a><span>리서치 라이브러리</span></div></header>
+<main><h1>리서치 라이브러리</h1>
+<form id="filters"><label class="lookup">보고서 검색<input type="search" id="search" placeholder="종목명, 티커, 보고서 제목" autocomplete="off"></label>
+<label>분류<select id="kind"><option value="">전체 보고서</option><option>최종보고서</option><option>실적 리뷰</option><option>산업·종합</option><option>리서치 개요</option><option>분석 자료</option></select></label></form>
+<div class="results"><strong id="count" role="status">목록을 불러오는 중…</strong><label>정렬 <select id="sort"><option value="primary">최종보고서 우선</option><option value="recent">작성일순</option><option value="name">종목명순</option></select></label></div>
+<ul class="list" id="list"></ul><button id="more" type="button" hidden>더 보기</button><noscript>보고서 검색을 사용하려면 JavaScript를 켜 주세요.</noscript></main><script src="archive.js" defer></script></html>

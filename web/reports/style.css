@@ -1,0 +1,40 @@
+:root {color-scheme:light;--paper:#faf9f5;--ink:#162f32;--muted:#536865;--line:#cbd3cc;--accent:#176554}
+* {box-sizing:border-box}
+body {margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 "Source Sans 3",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
+header {background:#173c39;color:#fff}
+.bar,main {width:min(94%,1050px);margin:auto}
+.bar {display:flex;align-items:baseline;justify-content:space-between;padding:17px 0}
+.bar span,.bar a:not(.brand) {font-size:.9rem;color:#d4e7df}
+a {color:var(--accent);text-underline-offset:.2em}
+.brand {color:white;text-decoration:none;font:600 1.6rem Georgia,serif;letter-spacing:-.04em}
+main {padding:clamp(28px,5vw,70px) 0 60px}
+h1 {font:700 clamp(2rem,5vw,3.5rem)/1.22 Georgia,"Noto Serif CJK KR",serif;margin:0 0 28px;letter-spacing:-.055em}
+form {display:flex;gap:14px;padding-bottom:22px;border-bottom:2px solid var(--ink)}
+label,small,.metadata {font-size:.85rem;color:var(--muted)}
+.lookup {flex:1}
+form label {display:grid;gap:5px}
+input,select,button {font:inherit;color:var(--ink);background:white;border:1px solid #9caea7;border-radius:5px;padding:10px 12px}
+input {width:100%;min-width:0}
+.results {display:flex;justify-content:space-between;align-items:center;padding:18px 0 8px}
+.results select {padding:5px}
+.list {list-style:none;padding:0;margin:0}
+.list li {border-bottom:1px solid var(--line)}
+.list a {display:grid;gap:3px;text-decoration:none;color:var(--ink);padding:14px 8px}
+.list a:hover,.list a:focus-visible {background:#e8f0ea}
+.list strong {font-size:1.07rem}
+button {display:block;margin:22px auto;cursor:pointer}
+[hidden] {display:none}
+.reader {max-width:820px}
+.reader nav {display:flex;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:26px}
+.reader h1 {font-size:clamp(1.7rem,4vw,2.8rem)}
+article {line-height:1.85}
+article h2 {margin-top:2em;border-top:1px solid var(--line);padding-top:.8em}
+article a {overflow-wrap:anywhere}
+article img {max-width:100%}
+blockquote {margin:1.2em 0;padding:4px 20px;border-left:3px solid var(--accent);background:#edf2ec}
+.scroll-table,pre {overflow-x:auto}
+table {border-collapse:collapse;min-width:60%}
+td,th {padding:7px 10px;border:1px solid var(--line);min-width:5em}
+th {background:#e7eee7}
+pre {padding:12px;background:#e9ece5}
+@media(max-width:600px){.bar,main{width:90%}form{flex-wrap:wrap}.lookup{min-width:100%}.results{gap:6px}.reader nav{font-size:.9rem}}
