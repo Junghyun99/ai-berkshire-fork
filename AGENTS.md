@@ -13,6 +13,7 @@ Claude Code와 Codex/Work에서 사용하는 가치투자 리서치 Skill 모음
 .claude/skills/  — 투자 리서치 Skill 정의({이름}/SKILL.md), Claude Code에서 프로젝트 스킬로 자동 로드
 tools/           — 보조 도구 (financial_rigor.py 정밀 계산, global_stock_data.py 한국·미국·홍콩 시세/재무 수집, dart_data.py 한국 DART 공시 원본 재무(주 출처, DART_API_KEY 필요, --as-of 접수일 기준 시점 통제)·내부자(insiders)·5% 대량보유(major-holders), ashare_data.py 중국 A주 전용, sec_edgar_data.py 미국 SEC 공시 원본 재무, fred_data.py 미국 거시(FRED_API_KEY), alphavantage_data.py 미국 개요·뉴스 감성·내부자(ALPHA_VANTAGE_API_KEY), polymarket_data.py 예측시장 확률, decision_ledger.py 판단 원장(기록·정산·회고·교훈 모음), report_check.py 보고서 형식 검사(출고 전 라벨 줄·실행 정보·필수 절), fact_sheet.py 팩트시트(리서치 기준 수치표·1차 출처 교차 검증), mos_inputs.py 요구 안전마진 입력(10년 이익 최대 하락 U_e·이자보상배율 L(금융업은 레버리지)을 DART·SEC 원본으로, ledger 로 원장 전부 → reports/decision-mos.csv, 회계 조정 근거는 reports/decision-mos-adjustments.csv), intrinsic_value.py 내재가치 표준 산식(유형 A 오너어닝스 DCF·B 정상화 PER·C 정당 PBR 자동 분류, D 지주 사업부별 합산·E 명시 가정 DCF·원본 없는 시장은 reports/{회사명}/valuation-inputs.json 수기 입력, ADR은 FRED 환율 환산, 비관·중립·낙관과 라벨 범위, ledger 로 원장 공식 vs 분석가 비교 → reports/decision-iv.csv, 설계 research/내재가치-표준화-계획.md — 리포트 라벨 범위를 대체하지 않는 교차 검증 기준선: 리포트에 **내재가치 산식** 줄 필수, 라벨 중앙이 공식과 ±50% 넘게 다르면 **공식 괴리 근거** 필수), position_plan.py 실행 계획 기준선(종목별 요구 안전마진 --u-e·--l·비중 상한·분할 매수와 52주·3년 최저 대비 위치·신규 매수 금지·보유 시 축소, **실행 계획** 줄과 차수별 조건 판독), run_state.py 실행 상태(중단 후 이어서 실행: 단계별 산출물 검증·입력 고정·재개). quality_screen_kr.py 한국 상장사 부실기업 스크리닝(/quality-screen 7지표를 DART 원본으로 일괄 계산, --index KPI200 지수 단위, --overrides 수작업 판단 반영). quality_screen_us.py 미국 상장사 부실기업 스크리닝(같은 7지표 정의를 SEC XBRL 원본으로, --index SP500·--universe 구성종목 파일, --overrides·--as-of). 미국 도구는 --as-of 시점 통제 지원, 테스트: python3 -m unittest discover -s tools/tests)
 reports/         — 종목분석 등 스킬 실행 결과
+portfolio/       — 계좌별 실제 체결 기록
 methodology/research/ — 펀드 운용 방법론 연구·설계·구현 기록
 실전기록/        — 업스트림 저자의 거래 기록(참고용)
 methodology/ref/ — 방법론 작성 과정의 연구 보고서·근거 자료·검증 스크립트
@@ -61,6 +62,12 @@ reports/
 | /portfolio-review | `portfolio-latest.md` (루트, 지속 갱신) | `reports/portfolio-latest.md` |
 | /management-deep-dive | `{회사명}-management-{YYYYMMDD}.md` | `reports/텐센트/텐센트-management-20260409.md` |
 | /decision-ledger | `decision-ledger.csv`(판단 기록) + `decision-outcomes.csv`(채점·회고) (루트, 지속 갱신) | `reports/decision-ledger.csv` |
+
+## 체결 원장
+
+`portfolio/trades.csv`에는 확인된 체결 한 건을 한 행으로 기록한다. 분할 체결과 여러 계좌에서의 체결은 각각 기록한다. 체결일시에는 시간대를 포함하고 계좌는 별칭으로 구분한다. 매매구분은 `매수` 또는 `매도`, 수량은 양수로 적는다. 체결단가와 수수료는 `통화` 열의 통화 기준이다.
+
+참고한 리포트가 있으면 `decision_id`에 `reports/decision-ledger.csv`의 `id`를 적는다. 같은 판단에 여러 체결을 연결할 수 있다. 리포트와 무관한 거래는 `decision_id`를 비우고 거래사유를 기록한다.
 
 ## 판단 원장 (/decision-ledger)
 
