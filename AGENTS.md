@@ -53,7 +53,7 @@ reports/
 | /investment-checklist | `{회사명}-checklist-{YYYYMMDD}.md` | `reports/텐센트/텐센트-checklist-20260408.md` |
 | /industry-research | `{산업명}-industry-{YYYYMMDD}.md` (루트) | `reports/원전-industry-20260409.md` |
 | /industry-funnel | `{산업명}-funnel-{YYYYMMDD}.md` (루트) | `reports/AI컴퓨팅-funnel-20260509.md` |
-| /quality-screen | `{대상}-스크리닝-{YYYYMMDD}.md` (`screening/` 디렉토리) | `screening/KOSPI200-후보풀/KOSPI200-부실배제결과-20261031.md` |
+| /quality-screen | `{대상}-스크리닝-{YYYYMMDD}.md` (`screening/` 디렉토리) | `screening/kospi200/KOSPI200-부실배제결과-20261031.md` |
 | /private-company-research | `{회사명}-private-{YYYYMMDD}.md` | `reports/바이트댄스/바이트댄스-private-20260408.md` |
 | /earnings-review | `{회사명}-earnings-{기간}.md` | `reports/텐센트/텐센트-earnings-2025Q4.md` |
 | /earnings-team | `{회사명}/` 디렉토리에 4개 거장 관점 + 연구 초안 + 발행 아티클 + 독자 심사 | `reports/텐센트/텐센트-earnings-2025Q4.md` (발행 확정본) |
@@ -83,7 +83,7 @@ reports/
 ```
 screening/
 ├── {테마/그룹}-스크리닝-{YYYYMMDD}.md   — 단일 스크리닝 결과
-├── {대상}-후보풀/                        — 산업/시장 일괄 스크리닝 후보풀
+├── {market-id}/                        — 산업/시장 일괄 스크리닝 후보풀 (market-id는 영문 소문자·숫자·하이픈)
 │   ├── README.md                         — 대상 명단 + 스크리닝 흐름
 │   ├── {섹터}.md                          — 섹터별 후보 리스트
 │   └── {대상}-부실배제결과-{YYYYMMDD}.md  — 1차 부실 배제 결과
