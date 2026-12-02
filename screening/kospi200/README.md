@@ -11,7 +11,7 @@ KOSPI 200 구성종목 201개(네이버 증권 편입종목 기준, 2026-10-30)�
 ## 재현
 
 ```bash
-python3 tools/quality_screen_kr.py --index KPI200 --year 2025 --overrides 스크리닝/KOSPI200-후보풀/overrides-20261031.json
+python3 tools/quality_screen_kr.py --index KPI200 --year 2025 --overrides screening/kospi200/overrides-20261031.json
 ```
 
 `overrides-20261031.json`은 결과 보고서에서 근거를 밝힌 수작업 판단(금융업 분류, 상장 10년 미만, ⑦ 비희석 사유, NAVER·오리온홀딩스 지표 조정, 판정 보류)이다. 같은 날 원본 응답 기준으로 판정 201건이 보고서와 일치한다(구성종목은 조회 시점에 따라 달라질 수 있음).

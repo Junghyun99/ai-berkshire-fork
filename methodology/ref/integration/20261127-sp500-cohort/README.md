@@ -26,7 +26,7 @@ IT는 판정 가능 종목의 15.2%(76/499), 통과 종목의 15.4%(52/337), 당
 
 ## 재현
 
-기준 커밋 1157e265ea9d3545dd1ce66edd405d787c7ea498의 입력은 스크리닝/S&P500-후보풀/S&P500-부실배제결과-20261120.md 및 reports/decision-ledger.csv다. 저장소 루트에서 아래 명령으로 표와 중복 목록을 재현한다.
+기준 커밋 1157e265ea9d3545dd1ce66edd405d787c7ea498을 기준으로 분석했다. 현재 입력 경로는 screening/sp500/S&P500-부실배제결과-20261120.md 및 reports/decision-ledger.csv다. 저장소 루트에서 아래 명령으로 표와 중복 목록을 재현한다.
 
 ```sh
 python3 methodology/ref/integration/20261127-sp500-cohort/verify.py
