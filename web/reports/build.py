@@ -35,7 +35,7 @@ def metadata(path, source, ledger):
         stamp = re.search(r"(20\d\d)([01]\d)([0-3]\d)", path.stem)
         date = "-".join(stamp.groups()) if stamp else ""
     kind = "분석 자료"
-    if path.name == "최종보고서.md":
+    if re.fullmatch(r"(?:[0-9]{8}-)?최종보고서\.md", path.name):
         kind = "최종보고서"
     elif "earnings" in path.stem:
         kind = "실적 리뷰"

@@ -66,6 +66,19 @@ class RunStateTest(unittest.TestCase):
         for step in ("view-duan", "view-buffett", "view-munger", "view-lilu"):
             self.assertEqual(self.cmd("done", "--step", step)[0], 0)
 
+    def test_team_report_is_keyed_by_start_date(self):
+        for day in ("2026-10-28", "2026-10-28", "2026-11-20"):
+            with mock.patch.object(rs, "_now", return_value=day + " 18:00:00"):
+                self.assertEqual(self.cmd("start", "--ticker", "005930", "--force")[0], 0)
+            name = day.replace("-", "") + "-최종보고서.md"
+            self.assertEqual(self.state()["final_filename"], name)
+            self.write(name, LABEL)
+            self.assertEqual(self.cmd("done", "--step", "final")[0], 0)
+        self.assertTrue(os.path.isfile(os.path.join(self.dir, "20261028-최종보고서.md")))
+        state = self.state()
+        del state["final_filename"]
+        self.assertEqual(os.path.basename(rs._team_final(state)), "최종보고서.md")
+
     def test_start_twice_is_refused_unless_force(self):
         code, out = self.cmd("start", "--ticker", "005930")
         self.assertEqual(code, 1)
@@ -105,7 +118,7 @@ class RunStateTest(unittest.TestCase):
         self.write("05-강세약세토론.md", "### 강세 1라운드\n### 약세 1라운드\n### 강세 2라운드\n### 약세 2라운드\n"
                    "**강세 최종 주장**: a\n**약세 최종 주장**: b\n**토론 판정**: 균형 — c")
         self.assertEqual(self.cmd("done", "--step", "rebuttal")[0], 0)
-        self.write("최종보고서.md", LABEL)
+        self.write(self.state()["final_filename"], LABEL)
         self.assertEqual(self.cmd("done", "--step", "final")[0], 0)
         code, out = self.cmd("done", "--step", "view-buffett")         # 관점 보고서를 다시 씀
         self.assertIn("재실행 필요: rebuttal, final", out)

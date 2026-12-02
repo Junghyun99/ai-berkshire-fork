@@ -114,10 +114,17 @@ def _steps(state: dict) -> list:
     return SKILL_STEPS[state["skill"]]
 
 
+def _team_final(state: dict) -> str:
+    # 기존 체크포인트는 실행 당시의 무날짜 파일로 마무리한다.
+    return os.path.join(REPORTS, state["company"], state.get("final_filename", "최종보고서.md"))
+
+
 def _artifact(state: dict, step: tuple, file_arg: str = "") -> str:
     """단계 산출물의 실제 경로. --file 로 준 경로가 우선(research 보고서처럼 이름이 날짜를 품는 경우)."""
     if file_arg:
         return file_arg
+    if state["skill"] == "investment-team" and step[0] in ("final", "check"):
+        return _team_final(state)
     if step[2]:
         return os.path.join(REPORTS, state["company"], step[2])
     return state.get("files", {}).get(step[0], "") or state.get("report", "")
@@ -163,7 +170,7 @@ def validate(state: dict, step: tuple, path: str) -> str:
         return ""
     if kind == "plan":
         c = rc.Checker()
-        rc.check_plan(c, os.path.join(REPORTS, state["company"], "최종보고서.md"), os.path.dirname(path))
+        rc.check_plan(c, _team_final(state), os.path.dirname(path))
         bad = [m for mark, m in c.items if mark != "✅"]
         return "; ".join(bad)
     if kind == "report_check":
@@ -188,6 +195,10 @@ def cmd_start(a):
     state = {"company": a.company, "ticker": a.ticker, "skill": a.skill, "started": _now(),
              "steps": {s[0]: {"status": "대기", "attempts": 0} for s in SKILL_STEPS[a.skill]},
              "blobs": {}, "files": {}, "log": []}
+    if a.skill == "investment-team":
+        stamp = state["started"][:10].replace("-", "")
+        state["final_filename"] = f"{stamp}-최종보고서.md"
+        print(f"최종보고서: {_team_final(state)}")
     if a.report:
         state["report"] = a.report
     state["log"].append(f"{_now()} start")
@@ -205,6 +216,8 @@ def pending_steps(state: dict) -> list:
 def cmd_status(a):
     st = _load(a.company, a.skill)
     print(f"{st['company']} ({st['ticker']}) {st['skill']} — 시작 {st['started']}")
+    if st["skill"] == "investment-team":
+        print(f"최종보고서: {_team_final(st)}")
     for s in _steps(st):
         info = st["steps"][s[0]]
         mark = {"끝남": "✅", "실패": "❌"}.get(info["status"], "⏳")
