@@ -11,7 +11,7 @@
 ## 재현
 
 ```bash
-python3 tools/quality_screen_us.py --universe "screening/나스닥100-후보풀/universe-20261119.json" --as-of 2026-11-20   --overrides "screening/나스닥100-후보풀/overrides-20261120.json"
+python3 tools/quality_screen_us.py --universe "screening/nasdaq100/universe-20261119.json" --as-of 2026-11-20   --overrides "screening/nasdaq100/overrides-20261120.json"
 ```
 
 - [`universe-20261119.json`](universe-20261119.json): 결과 보고서 요약표의 101종목이다. 원 출처는 Nasdaq API로 2026-11-19에 조회했다. Nasdaq API는 자동 요청을 막고 위키백과 나스닥100 문서에는 구성종목표가 없어서, 도구는 지수를 직접 조회하지 않고 이 파일을 쓴다.
@@ -41,4 +41,4 @@ python3 tools/quality_screen_us.py --universe "screening/나스닥100-후보풀/
 | 소재 | 1 | ✅LIN |
 | 금융 | 1 | ✅PYPL |
 
-섹터는 같은 날 조회한 S&P500 구성종목표의 GICS 섹터를 빌려 썼다. S&P500에 없는 종목(ASML·ARM·PDD 등)은 한 칸에 모았다. [S&P500 후보풀](../S&P500-후보풀/README.md)과 겹치는 종목이 많지만, 계산 구현과 수작업 조정이 달라 판정이 다를 수 있다.
+섹터는 같은 날 조회한 S&P500 구성종목표의 GICS 섹터를 빌려 썼다. S&P500에 없는 종목(ASML·ARM·PDD 등)은 한 칸에 모았다. [S&P500 후보풀](../sp500/README.md)과 겹치는 종목이 많지만, 계산 구현과 수작업 조정이 달라 판정이 다를 수 있다.

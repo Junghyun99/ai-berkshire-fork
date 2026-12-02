@@ -5,7 +5,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-SCREEN = ROOT / "screening/S&P500-후보풀/S&P500-부실배제결과-20261120.md"
+SCREEN = ROOT / "screening/sp500/S&P500-부실배제결과-20261120.md"
 archive = SCREEN.read_text()
 appendix = archive.split("## 부록: 전 종목 요약표")[1].split("## 한계 고지")[0]
 universe = {}
