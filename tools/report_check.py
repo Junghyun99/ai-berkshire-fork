@@ -38,7 +38,7 @@ report_audit.py 가 '숫자가 맞는가'를 표본으로 본다면, 이 도구�
                        확인 대기면 이벤트 시점 필수. 내재가치가 '-'(미산정)면 ①·② 는 건너뛴다
 
 사용법:
-    python3 tools/report_check.py reports/삼성전자/최종보고서.md            # 스킬은 실행 정보에서 읽음
+    python3 tools/report_check.py reports/삼성전자/20261120-최종보고서.md            # 스킬은 실행 정보에서 읽음
     python3 tools/report_check.py reports/다중회사비교-checklist-20260408.md --skill investment-checklist
 
 종료 코드: 0 출고 가능(⚠️ 포함) / 1 반려(❌ 있음) / 3 파일 없음

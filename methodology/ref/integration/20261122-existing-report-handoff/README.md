@@ -11,7 +11,7 @@
 ## 고정 입력과 검증 범위
 
 - 기준 커밋: `53136ae97fb86855fb102d29cc307d2bbef8bec5` (#110 head).
-- 대상: [최종보고서](../../../../reports/마이크로소프트/최종보고서.md), [06 리스크 토론](../../../../reports/마이크로소프트/06-리스크토론-비중.md), [05 강세약세 토론](../../../../reports/마이크로소프트/05-강세약세토론.md).
+- 대상: [최종보고서](../../../../reports/마이크로소프트/20261120-최종보고서.md), [06 리스크 토론](../../../../reports/마이크로소프트/06-리스크토론-비중.md), [05 강세약세 토론](../../../../reports/마이크로소프트/05-강세약세토론.md).
 - 보고서 표기 작성일 2026-11-20. 원 데이터 시점은 2026-11-19 종가 및 연간/분기 입력 혼합이며 원문의 실행 정보에 기록되어 있다. 정확한 timezone 포함 판단 cutoff 및 항목별 공표/가용시각으로 정규화된 입력은 아니다.
 - Codex/Work Python 3.12.14, 네트워크 조회 없이 기존 파일과 검사/파서를 실행했다.
 - 명령별 stdout/stderr·종료 코드, 파싱 결과, 보고서/주요 도구 SHA-256: [검증 기록](evidence.json).
@@ -68,7 +68,7 @@ sys.path.insert(0, "tools")
 import decision_ledger as dl
 import position_plan as pp
 
-final = Path("reports/마이크로소프트/최종보고서.md").read_text()
+final = Path("reports/마이크로소프트/20261120-최종보고서.md").read_text()
 risk = Path("reports/마이크로소프트/06-리스크토론-비중.md").read_text()
 print(dl.parse_label(final))
 print(dl.parse_run_info(final))

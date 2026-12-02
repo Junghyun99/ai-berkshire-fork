@@ -9,7 +9,7 @@
 | 04-리스크경영진평가-리루관점.md | 경영진·규제·지배구조·내부자/5% 지분 | master-lilu Agent | 관망 |
 | 05-강세약세토론.md | 강세·약세 2라운드 토론 + 토론 판정(약세 우세 — 가격) | bull-researcher·bear-researcher Agent | - |
 | 06-리스크토론-비중.md | 공격·보수·중립 1·2라운드, 실행 계획 | risk-aggressive·conservative·neutral Agent | - |
-| 최종보고서.md | 종합·판정 근거·부록 팩트시트 | Team Lead | 관망 ★3 |
+| 20261120-최종보고서.md | 종합·판정 근거·부록 팩트시트 | Team Lead | 관망 ★3 |
 
 정보 풍부도 등급 A. 모든 관점·토론은 실제 Agent가 작성했다(대리 작성 없음).
 

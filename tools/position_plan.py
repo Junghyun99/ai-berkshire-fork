@@ -28,11 +28,11 @@
   세 성향이 모두 고친 것을 반영한 개선이다.
 
 사용법:
-    python3 tools/position_plan.py --from-report reports/삼성전자/최종보고서.md --ticker 005930
+    python3 tools/position_plan.py --from-report reports/삼성전자/20261120-최종보고서.md --ticker 005930
     python3 tools/position_plan.py --from-report {보고서} --ticker MSFT --price 531.33   # 보고서 기준가로 계산, 범위는 조회
     python3 tools/position_plan.py --verdict 매수 --conviction 4 --iv-low 180000 --iv-high 220000 --price 150000
     python3 tools/position_plan.py ... --current-weight 7 --json      # 보유 중이면 현재 비중, 기계용 JSON
-    python3 tools/position_plan.py --parse reports/삼성전자/최종보고서.md # 보고서의 **실행 계획** 줄 판독(자동매매 연동용)
+    python3 tools/position_plan.py --parse reports/삼성전자/20261120-최종보고서.md # 보고서의 **실행 계획** 줄 판독(자동매매 연동용)
 
 종료 코드: 0 정상 / 3 입력 판독 불가(라벨 줄·실행 계획 줄 없음) / 4 시세 조회 장애
 필요 Python >= 3.8, 외부 종속성 없음.

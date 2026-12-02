@@ -11,7 +11,7 @@ import decision_ledger as dl
 import position_plan as pp
 
 FILES = [
-    'reports/어도비/최종보고서.md',
+    'reports/어도비/20261102-최종보고서.md',
     'reports/어도비/06-리스크토론-비중.md',
     'methodology/ref/saa/20261120-equity-matched/README.md',
     'methodology/ref/saa/20261120-equity-matched/results.json',
