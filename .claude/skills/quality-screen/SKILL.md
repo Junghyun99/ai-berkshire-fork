@@ -129,10 +129,13 @@ python3 tools/quality_screen_us.py AAPL COST --overrides ov.json --as-of 2025-12
 
 ### 4단계: 결과 출력
 
-아래 형식으로 작성한 보고서를 저장소 루트 기준으로 저장한다.
+#### 발행 경로와 파일명
+
+저장소 루트를 기준으로 아래 경로에 발행한다. `YYYYMMDD`는 본문의 `스크리닝 날짜`를 8자리로 쓴 값이다.
 
 - 단일 스크리닝 보고서: `screening/{대상}-스크리닝-{YYYYMMDD}.md`
-- 산업·시장·지수 일괄 스크리닝의 보고서와 후보 목록: `screening/{market-id}/`. 폴더명은 영문 소문자·숫자·하이픈을 사용한다(예: `kospi200`, `sp500`, `nasdaq100`).
+- 산업·시장·지수 일괄 결과 보고서: `screening/{market-id}/{대상}-부실배제결과-{YYYYMMDD}.md`. 예: `screening/kospi200/KOSPI200-부실배제결과-20261031.md`.
+- `market-id`는 영문 소문자·숫자·하이픈으로 쓴다(예: `kospi200`, `sp500`, `nasdaq100`). 같은 폴더의 `README.md`에 대상 명단과 스크리닝 흐름을 기록하고, 섹터별 후보 목록은 `{섹터}.md`에 둔다.
 
 #### 출력 형식
 
