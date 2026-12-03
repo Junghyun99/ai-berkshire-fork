@@ -14,6 +14,9 @@ from urllib.parse import quote, unquote, urlsplit
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from decision_ledger import VERDICTS, label_lines
+
 REPORTS = ROOT / "reports"
 SOURCE = "https://github.com/" + os.getenv("GITHUB_REPOSITORY", "Junghyun99/ai-berkshire-fork") + "/blob/main/"
 esc = html.escape
@@ -22,6 +25,23 @@ esc = html.escape
 def url_for(path):
     key = path.relative_to(REPORTS).as_posix().encode()
     return hashlib.sha256(key).hexdigest()[:20] + ".html"
+
+
+def report_opinion(source):
+    rows = label_lines(source)
+    opinions = {row["판단"] for row in rows}
+    if len(opinions) != 1 or not opinions.issubset(VERDICTS):
+        return {"opinion": None, "confidence": None}
+    scores = set()
+    for row in rows:
+        value = row.get("확신도", "")
+        if re.fullmatch(r"★{1,5}", value):
+            scores.add(len(value))
+        elif re.fullmatch(r"★?[1-5]", value):
+            scores.add(int(value[-1]))
+        else:
+            scores.add(None)
+    return {"opinion": opinions.pop(), "confidence": scores.pop() if len(scores) == 1 else None}
 
 
 def metadata(path, source, ledger):
@@ -44,7 +64,8 @@ def metadata(path, source, ledger):
     elif group in ("공통 리서치", "bottleneck-map"):
         kind = "산업·종합"
     return dict(title=title, group=group, ticker=ledger.get(group, ""), kind=kind,
-                date=date, file=path.stem, url="r/" + url_for(path))
+                date=date, file=path.stem, url="r/" + url_for(path),
+                **(report_opinion(source) if kind == "최종보고서" else {}))
 
 
 def rewrite_link(match, path, pages):

@@ -2,7 +2,12 @@
 <html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>리서치 라이브러리 · AI Berkshire</title><link rel="stylesheet" href="style.css">
 <header><div class="bar"><a class="brand" href="./">AI Berkshire</a><span>리서치 라이브러리</span></div></header>
 <main><h1>리서치 라이브러리</h1>
+<nav class="views" aria-label="보고서 목록"><button type="button" id="finals" aria-pressed="true">최종보고서</button><button type="button" id="all" aria-pressed="false">전체 자료</button></nav>
 <form id="filters"><label class="lookup">보고서 검색<input type="search" id="search" placeholder="종목명, 티커, 보고서 제목" autocomplete="off"></label>
-<label>분류<select id="kind"><option value="">전체 보고서</option><option>최종보고서</option><option>실적 리뷰</option><option>산업·종합</option><option>리서치 개요</option><option>분석 자료</option></select></label></form>
+<label id="kind-label" hidden>분류<select id="kind"><option value="">전체 보고서</option><option>최종보고서</option><option>실적 리뷰</option><option>산업·종합</option><option>리서치 개요</option><option>분석 자료</option></select></label>
+<div id="final-filters"><label>의견<select id="opinion"><option value="">전체 의견</option><option>매수</option><option>관망</option><option>회피</option></select></label>
+<label>최소 확신도<select id="confidence"><option value="">전체</option><option value="3">★3 이상</option><option value="4">★4 이상</option><option value="5">★5만</option></select></label>
+<label class="check"><input type="checkbox" id="latest">종목별 최신본만</label></div></form>
+<small id="legend">★는 판단 확신도입니다 (5점 만점).</small>
 <div class="results"><strong id="count" role="status">목록을 불러오는 중…</strong><label>정렬 <select id="sort"><option value="primary">최종보고서 우선</option><option value="recent">작성일순</option><option value="name">종목명순</option></select></label></div>
 <ul class="list" id="list"></ul><button id="more" type="button" hidden>더 보기</button><noscript>보고서 검색을 사용하려면 JavaScript를 켜 주세요.</noscript></main><script src="archive.js" defer></script></html>

@@ -38,3 +38,15 @@ td,th {padding:7px 10px;border:1px solid var(--line);min-width:5em}
 th {background:#e7eee7}
 pre {padding:12px;background:#e9ece5}
 @media(max-width:600px){.bar,main{width:90%}form{flex-wrap:wrap}.lookup{min-width:100%}.results{gap:6px}.reader nav{font-size:.9rem}}
+.views,#final-filters {display:flex;align-items:end;gap:12px;flex-wrap:wrap}
+.views {margin:0 0 18px;border-bottom:1px solid var(--line)}
+.views button {margin:0;border:0;border-bottom:3px solid transparent;border-radius:0;background:transparent}
+.views button[aria-pressed=true] {border-color:var(--accent);color:var(--accent);font-weight:700}
+#final-filters[hidden] {display:none}
+.check {display:flex;align-items:center;gap:6px;padding:10px 0}
+.check input {width:auto}
+.verdict {justify-self:start;color:var(--accent);font-weight:700}
+.verdict small {font-weight:400}
+#legend {display:block;margin-top:8px}
+#legend[hidden] {display:none}
+@media(min-width:601px){.list a:has(.verdict){grid-template-columns:minmax(0,1fr) auto}.verdict{grid-column:2;grid-row:1/3;align-self:center}}
