@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'reports/**'
+      - 'screening/**'
+      - 'methodology/README.md'
       - 'web/reports/**'
       - 'tools/decision_ledger.py'
       - 'tools/_us_common.py'
