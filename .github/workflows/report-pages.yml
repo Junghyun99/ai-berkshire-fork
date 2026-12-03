@@ -4,7 +4,10 @@ on:
     branches: [main]
     paths:
       - 'reports/**'
+      - 'screening/**'
+      - 'methodology/README.md'
       - 'web/reports/**'
+      - 'tools/screening_report.py'
       - 'tools/decision_ledger.py'
       - 'tools/_us_common.py'
       - '.github/workflows/report-pages.yml'
@@ -25,6 +28,8 @@ jobs:
       - uses: actions/configure-pages@v5
       - name: Install Pandoc
         run: sudo apt-get update && sudo apt-get install -y pandoc
+      - name: Validate screening publications
+        run: python3 tools/screening_report.py screening
       - name: Build report library
         run: python3 web/reports/build.py _site
       - uses: actions/upload-pages-artifact@v4

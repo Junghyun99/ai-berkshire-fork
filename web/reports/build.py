@@ -12,9 +12,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
+
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from screening import build_screens, company_url, page
 from decision_ledger import VERDICTS, label_lines
 
 REPORTS = ROOT / "reports"
@@ -92,13 +94,14 @@ def rewrite_link(match, path, pages):
 def build(out):
     out.mkdir(parents=True, exist_ok=False)
     (out / "r").mkdir()
-    for name in ["index.html", "archive.js", "style.css"]:
+    for name in ["index.html", "archive.js", "style.css", "screen-filter.js"]:
         shutil.copyfile(HERE / name, out / name)
     template = (HERE / "reader.html").read_text()
     paths = sorted(REPORTS.rglob("*.md"))
     pages = set(paths)
     with (REPORTS / "decision-ledger.csv").open() as f:
-        ledger = {row["종목"]: row["티커"] for row in csv.DictReader(f)}
+        ledger_rows = list(csv.DictReader(f))
+        ledger = {row["종목"]: row["티커"] for row in ledger_rows}
 
     def render(path):
         source = path.read_text()
@@ -109,6 +112,7 @@ def build(out):
         body = body.replace("<table", '<div class="scroll-table"><table').replace("</table>", "</table></div>")
         values = dict(title=esc(item["title"]), group=esc(item["group"]), query=quote(item["group"]),
                       kind=esc(item["kind"]), date=esc(item["date"]), body=body,
+                      history=(f'<a href="../{company_url(item["group"])}">판단 이력</a>' if item["kind"] == "최종보고서" else ""),
                       original=SOURCE + quote(path.relative_to(ROOT).as_posix()))
         page = re.sub(r"@@(\w+)@@", lambda m: values[m[1]], template)
         (out / item["url"]).write_text(page)
@@ -117,6 +121,13 @@ def build(out):
     with ThreadPoolExecutor(max_workers=4) as pool:
         items = list(pool.map(render, paths))
     (out / "catalog.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")))
+    build_screens(ROOT, out, items, ledger_rows, SOURCE, url_for)
+    method = ROOT / "methodology" / "README.md"
+    summary = subprocess.run(["pandoc", "-f", "gfm-raw_html", "-t", "html5"],
+                             input=method.read_text(), text=True, capture_output=True, check=True).stdout
+    summary = re.sub(r"<h1[^>]*>.*?</h1>", "", summary, count=1)
+    summary = re.sub(r'\b(href|src)="([^"]*)"', lambda m: rewrite_link(m, method, set()), summary)
+    (out / "methodology.html").write_text(page("투자 방법론", '<article class="scroll-table">' + summary + '</article>', "방법론"))
     print(f"{len(items)} reports")
 
 
