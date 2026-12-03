@@ -28,10 +28,10 @@
 사용법:
     # 권장: 리포트의 결론 라벨 줄과 '## 실행 정보' 절을 읽어 기록(리포트와 원장이 어긋나지 않게)
     python3 tools/decision_ledger.py add --ticker 000660 --name SK하이닉스 \\
-        --from-report reports/SK하이닉스/최종보고서.md --thesis "HBM 리더십 유지"
+        --from-report reports/SK하이닉스/20261120-최종보고서.md --thesis "HBM 리더십 유지"
     # 직접 지정(리포트에 라벨 줄이 없을 때)
     python3 tools/decision_ledger.py add --ticker 000660 --name SK하이닉스 --skill investment-team \\
-        --report reports/SK하이닉스/최종보고서.md --verdict 관망 --conviction 4 \\
+        --report reports/SK하이닉스/20261120-최종보고서.md --verdict 관망 --conviction 4 \\
         --iv-low 180000 --iv-high 220000 --thesis "HBM 리더십 유지" --falsifier "HBM 점유율 40% 미만"
 
 실행 라벨(선택): 어떤 환경·설정으로 쓴 리포트인지 구분하는 자유 문자열. 환경변수 AI_BERKSHIRE_RUN_LABEL

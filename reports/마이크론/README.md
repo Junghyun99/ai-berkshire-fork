@@ -8,7 +8,7 @@
 | 04-리스크경영진평가-리루관점.md | 리스크·경영진 (회피) | risk-assessor Agent(리루) |
 | 05-강세약세토론.md | 강세·약세 2라운드 토론 + 토론 판정(약세 우세 — 가격 → 관망) | bull-researcher·bear-researcher Agent |
 | 06-리스크토론-비중.md | 리스크 토론·실행 계획(판단 변경 후 재실행) | risk-aggressive·conservative·neutral Agent 1·2라운드 |
-| 최종보고서.md | Team Lead 종합(판정 근거·부록 팩트시트) | team-lead |
+| 20261120-최종보고서.md | Team Lead 종합(판정 근거·부록 팩트시트) | team-lead |
 
 **리서치 프레임**: 정보 풍부도 A등급(SEC 원본 재무와 Yahoo 편차 0.00%). 초점은 컨센서스 반복이 아니라 반대편 검증 — FY26 영업이익률 74.6%는 정점인가 구조 변화인가, PER 9.29배는 정점 이익 위의 착시인가.
 

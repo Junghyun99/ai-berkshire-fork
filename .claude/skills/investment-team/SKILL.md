@@ -385,7 +385,7 @@ Task 도구로 4개 Agent를 동시에 실행한다 (**반드시 같은 메시�
 
 **1) 기준선 계산** — 숫자를 지어내지 않도록 규칙으로 출발점을 만든다:
 ```bash
-python3 tools/position_plan.py --from-report reports/{회사명}/최종보고서.md --ticker {종목코드} --price {보고서 기준가} --u-e {U_e} --l {L} [--current-weight {보유 비중}]
+python3 tools/position_plan.py --from-report reports/{회사명}/{YYYYMMDD}-최종보고서.md --ticker {종목코드} --price {보고서 기준가} --u-e {U_e} --l {L} [--current-weight {보유 비중}]
 ```
 - 비중 상한 = 최대 비중 10% × 확신도 계수(★1 0 / ★2 0.25 / ★3 0.5 / ★4 0.75 / ★5 1.0), 회피면 0
 - 분할 매수 = 내재가치 중앙값 × (1 − 안전마진), 안전마진은 요구 안전마진 M(규칙 8, `--u-e`·`--l` 은 `mos_inputs.py calc` 결과) −10 / M / +10%p, 배분 30/30/40%. 관망이라도 현재가가 1차 이하면 현재 상태가 "1차 가격 도달"로 나오고, 현재 안전마진이 M 이상이면 판정과 맞지 않는다는 경고가 나온다. 차수마다 현재가 대비 하락률과 52주·3년 최저 대비 위치("52주 범위 안 / 52주 최저 아래 / 3년 최저 아래(관측 범위 밖)")가 붙는다. 가격은 도구가 고치지 않는다 — 관측 범위 밖 차수는 토론에서 현실성을 따진다
@@ -426,14 +426,15 @@ CLAUDE.md의 /investment-team 파일 구조에 따라 저장한다:
 - 4개 관점 보고서: `reports/{회사명}/01-비즈니스모델분석-돤융핑관점.md` ~ `04-리스크경영진평가-리루관점.md`
 - 강세·약세 토론: `reports/{회사명}/05-강세약세토론.md`
 - 리스크 토론·실행 계획: `reports/{회사명}/06-리스크토론-비중.md`
-- 최종 보고서: `reports/{회사명}/최종보고서.md`
+- 날짜는 새 실행의 시작일(보고서 작성일)로 고정한다. 자정을 넘어 재개해도 같은 날짜를 쓴다. 같은 종목·작성일이면 해당 파일을 갱신하고, 다른 날짜와 기존 무날짜 발행본은 보존한다. 회사 README에는 이번 발행본의 날짜 경로를 연결한다.
+- 최종 보고서: `reports/{회사명}/{YYYYMMDD}-최종보고서.md`
 - 프레임 개요: `reports/{회사명}/README.md`
 
 ### 9단계: 형식 검사 + 데이터 표본 검사 (출고 프로세스)
 
 먼저 형식을 전수로 검사한다(라벨 줄, 실행 정보, 판정 근거, 부록 팩트시트, 01~04 관점 판단 줄, 05 강세·약세 토론의 네 절·최종 주장·토론 판정과 판단의 대응, README, 판정 기준 3종 — 안전마진 줄·가치 변경 분해·불확실성 반영(7단계 규칙 8~11, 작성일 2026-11-25 이후 ❌, 규칙 11은 2026-11-28 이후)):
 ```bash
-python3 tools/report_check.py reports/{회사명}/최종보고서.md
+python3 tools/report_check.py reports/{회사명}/{YYYYMMDD}-최종보고서.md
 ```
 `FAIL`(❌)이면 해당 파일을 고치고 다시 검사한다. 표본 검사 줄은 아래 표본 검사 결과를 적은 뒤에야 통과하므로, 표본 검사 후 한 번 더 실행해 `PASS`를 확인한다.
 
@@ -454,11 +455,11 @@ python3 tools/report_audit.py verdict \
 
 ### 9.5단계: 판단 원장 기록 (출고 후)
 
-최종 보고서의 결론 라벨 줄을 도구가 직접 읽어 원장에 기록한다(`.claude/skills/decision-ledger/SKILL.md` 1-2):
+같은 종목·스킬·작성일의 판단이 이미 원장에 있으면 최초 판단 행을 유지하고 중복 추가를 생략한다. 새 작성일에는 최종 보고서의 결론 라벨 줄을 도구가 직접 읽어 원장에 기록한다(`.claude/skills/decision-ledger/SKILL.md` 1-2):
 
 ```bash
 python3 tools/decision_ledger.py add --ticker {종목코드} --name {회사명} \
-  --from-report reports/{회사명}/최종보고서.md --thesis "{핵심 논지 한 줄}"
+  --from-report reports/{회사명}/{YYYYMMDD}-최종보고서.md --thesis "{핵심 논지 한 줄}"
 ```
 
 판독 실패(`NO_DATA`)면 값을 손으로 채우지 말고 라벨 줄을 고쳐 다시 실행한다. 기록 결과(id)를 사용자에게 알리고, `reports/decision-ledger.csv`도 보고서와 함께 커밋한다.

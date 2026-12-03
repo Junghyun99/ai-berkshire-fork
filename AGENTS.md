@@ -49,7 +49,7 @@ reports/
 
 | Skill | 파일 명명 형식 | 예시 |
 |------|---------|------|
-| /investment-team | `{회사명}/` 디렉토리에 4개 관점 + 최종 보고서 | `reports/삼성전자/최종보고서.md` |
+| /investment-team | `{회사명}/` 디렉토리에 4개 관점 + 최종 보고서 | `reports/삼성전자/20261120-최종보고서.md` |
 | /investment-research | `{회사명}-research-{YYYYMMDD}.md` | `reports/텐센트/텐센트-research-20260408.md` |
 | /investment-checklist | `{회사명}-checklist-{YYYYMMDD}.md` | `reports/텐센트/텐센트-checklist-20260408.md` |
 | /industry-research | `{산업명}-industry-{YYYYMMDD}.md` (루트) | `reports/원전-industry-20260409.md` |
@@ -110,7 +110,7 @@ reports/{회사명}/
 ├── 04-리스크경영진평가-리루관점.md
 ├── 05-강세약세토론.md                 — 강세·약세 연구원 2라운드 토론 + Team Lead 토론 판정(강세 우세/균형/약세 우세). 판정과 결론 판단의 대응은 report_check가 검사(이전 보고서는 05-교차반론.md)
 ├── 06-리스크토론-비중.md              — 공격·보수·중립 리스크 토론과 실행 계획(비중 상한·분할 매수·축소 조건)
-└── 최종보고서.md                      — Team Lead 종합 보고서(판정 근거 + 부록 팩트시트 포함)
+└── {YYYYMMDD}-최종보고서.md                      — Team Lead 종합 보고서(판정 근거 + 부록 팩트시트 포함)
 ```
 
 ## 투자 분석 핵심 원칙 (최고 우선순위)

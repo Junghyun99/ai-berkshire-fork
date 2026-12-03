@@ -4,6 +4,8 @@
 
 # AI Berkshire - AI 시대의 가치투자 리서치 프레임워크
 
+[리서치 라이브러리 열기](https://junghyun99.github.io/ai-berkshire-fork/) · 종목명·티커로 보고서를 검색하고 웹에서 읽을 수 있습니다.
+
 > "Price is what you pay, value is what you get." — Warren Buffett
 >
 > AI로 투자 리서치의 깊이와 효율을 다시 정의한다.

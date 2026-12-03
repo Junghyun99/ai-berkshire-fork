@@ -9,7 +9,7 @@
 | 04-리스크경영진평가-리루관점.md | Fogel 체제 자본 배분·컴플라이언스, FTC·유럽 소송, 영구 손실 경로 | master-lilu Agent | 관망 |
 | 05-강세약세토론.md | 강세·약세 2라운드 토론 + 토론 판정(약세 우세 — 가격) | bull-researcher·bear-researcher Agent | - |
 | 06-리스크토론-비중.md | 공격·보수·중립 1·2라운드, 실행 계획 | risk-aggressive·conservative·neutral Agent | - |
-| 최종보고서.md | 종합·판정 근거·부록 팩트시트 | Team Lead | 관망 ★3 |
+| 20261129-최종보고서.md | 종합·판정 근거·부록 팩트시트 | Team Lead | 관망 ★3 |
 
 정보 풍부도: A등급. 모든 관점·토론은 실제 Agent가 작성했다(대리 작성 없음). 버핏·리루 Agent는 보고서 저장 직후 사용량 한도로 종료됐고 파일은 완성돼 있었다. 토론·리스크 Agent는 파일 쓰기 도구가 없어 Team Lead가 답 원문을 `.work/`에 옮겨 저장했다. 과거 판단·교훈 기록 없음.
 
