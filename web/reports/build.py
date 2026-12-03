@@ -12,11 +12,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.parse import quote, unquote, urlsplit
 
-from screening import build_screens, company_url, page
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
+from screening import build_screens, company_url, page
 from decision_ledger import VERDICTS, label_lines
 
 REPORTS = ROOT / "reports"

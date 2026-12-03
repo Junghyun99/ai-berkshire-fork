@@ -1,8 +1,7 @@
 """Render screening results and company histories from the published reports."""
 import csv
-import re
+from screening_report import read_screen
 from collections import defaultdict
-from datetime import date
 from hashlib import sha256
 from html import escape as e
 from pathlib import Path
@@ -23,51 +22,6 @@ def page(title, body, section):
             f'content="width=device-width,initial-scale=1"><title>{e(title)} · AI Berkshire</title>'
             f'<link rel="stylesheet" href="style.css"><header><div class="bar"><a class="brand" href="./">'
             f'AI Berkshire</a><nav>{nav}</nav></div></header><main><h1>{e(title)}</h1>{body}</main></html>')
-
-
-def read_screen(path):
-    text = path.read_text()
-    stamp = date.fromisoformat(re.search(r'\*\*스크리닝 날짜\*\*:\s*(\d{4}-\d\d-\d\d)', text)[1])
-    expected = int(re.search(r'\*\*(?:기업 수|대상)\*\*:[^\n]*?(\d+)개', text)[1])
-    rows = {}
-    columns = []
-    missing = False
-    for line in text.splitlines():
-        if line.startswith("## "):
-            missing = line.startswith("## 데이터 부족")
-        if missing and line.startswith("- "):
-            entry = re.fullmatch(r'- (.+) \(([^()]+)\): (.+)', line)
-            if not entry:
-                continue
-            name, ticker, reason = entry.groups()
-            rows[ticker] = (name, "데이터 부족", reason)
-        if not line.startswith("|"):
-            columns = []
-            continue
-        cells = [cell.strip() for cell in line.strip().strip("|").split("|")]
-        if cells[-1] == "결과":
-            columns = cells
-            continue
-        if not columns or cells[-1].startswith("-"):
-            continue
-        if len(cells) != len(columns):
-            raise ValueError(f"{path}: 잘못된 결과 행 {line}")
-        label = cells[1] if columns[0] == "#" else cells[0]
-        parts = re.fullmatch(r'(.+)\s+\(([^()]+)\)', label)
-        name, ticker = parts.groups() if parts else (label, label)
-        if ticker in rows:
-            raise ValueError(f"{path}: 중복 티커 {ticker}")
-        metrics = " · ".join(f"{key} {value}" for key, value in zip(columns, cells)
-                             if key[:1] in "①②③④⑤⑥⑦")
-        status = cells[-1].replace("**", "")
-        qualified = re.fullmatch(r"(배제|면제 통과)\(([ABC·]+)\)", status)
-        if qualified:
-            status, rules = qualified.groups()
-            metrics += f" · 원문 면제 조항 표기: {rules}"
-        rows[ticker] = (name, status, metrics)
-    if len(rows) != expected:
-        raise ValueError(f"{path}: 원문 {expected}개, 판독 {len(rows)}개")
-    return stamp, rows
 
 
 def build_screens(root, out, items, ledger, source_url, report_url):
@@ -126,8 +80,8 @@ def build_screens(root, out, items, ledger, source_url, report_url):
         stamp, rows = read_screen(path)
         lines = []
         statuses = sorted({status for _, status, _ in rows.values()})
-        for ticker, (label, status, reason) in rows.items():
-            company = symbols.get(("KR" if market == "kospi200" else "US", ticker.replace(".", "-")))
+        for (exchange, ticker), (label, status, reason) in rows.items():
+            company = symbols.get((exchange, ticker.replace(".", "-")))
             name = e(company or label)
             report = "리포트 없음"
             if company:
