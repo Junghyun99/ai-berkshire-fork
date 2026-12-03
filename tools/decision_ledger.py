@@ -269,7 +269,7 @@ class ReportParseError(NoDataError):
     """결론 라벨 줄을 읽을 수 없거나 모호함. 추정해서 기록하지 않는다."""
 
 
-def _label_lines(text: str) -> list:
+def label_lines(text: str) -> list:
     """코드 블록 밖에서 `**판단**:` 이 있는 줄을 {필드: 값} 으로. 코드 블록 안은 예시이므로 건너뛴다."""
     rows, fenced = [], False
     for line in unicodedata.normalize("NFKC", text).splitlines():
@@ -296,7 +296,7 @@ def parse_iv(value: str):
 
 def parse_label(text: str, name: str = "") -> dict:
     """리포트 결론 라벨 줄 → {판단, 확신도, 내재가치하단, 내재가치상단, 반증조건}."""
-    rows = _label_lines(text)
+    rows = label_lines(text)
     if name and any("종목" in r for r in rows):
         # 다중 회사 보고서: 라벨 줄마다 **종목** 필드로 회사를 구분한다.
         rows = [r for r in rows if r.get("종목") == name]

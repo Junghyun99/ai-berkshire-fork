@@ -5,6 +5,8 @@ on:
     paths:
       - 'reports/**'
       - 'web/reports/**'
+      - 'tools/decision_ledger.py'
+      - 'tools/_us_common.py'
       - '.github/workflows/report-pages.yml'
   workflow_dispatch:
 

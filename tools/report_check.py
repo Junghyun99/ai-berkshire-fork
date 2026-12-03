@@ -123,7 +123,7 @@ def _headings(text: str) -> list:
 
 
 def check_label(c: Checker, text: str, skill: str):
-    rows = dl._label_lines(text)
+    rows = dl.label_lines(text)
     names = [r["종목"] for r in rows if r.get("종목")]
     targets = sorted(set(names)) if names else [""]
     if skill == "investment-checklist" and names and len(names) != len(set(names)):
@@ -637,7 +637,7 @@ def check_decision_rules(c: Checker, text: str, path: str, skill: str, ledger_pa
     run_date = dl.parse_run_info(text).get("작성일", "")
     strict = run_date >= RULE_DATE
     folder = os.path.dirname(os.path.abspath(path))
-    names = sorted({r["종목"] for r in dl._label_lines(text) if r.get("종목")}) or [""]
+    names = sorted({r["종목"] for r in dl.label_lines(text) if r.get("종목")}) or [""]
     team = skill == "investment-team"
     for name in names:
         margin = check_margin(c, text, folder, strict, name, team)
