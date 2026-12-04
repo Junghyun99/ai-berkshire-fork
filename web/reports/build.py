@@ -17,6 +17,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 from screening import build_screens, company_url, page
+from ledger_page import build_ledger
 from decision_ledger import VERDICTS, label_lines
 
 REPORTS = ROOT / "reports"
@@ -121,6 +122,7 @@ def build(out):
     with ThreadPoolExecutor(max_workers=4) as pool:
         items = list(pool.map(render, paths))
     (out / "catalog.json").write_text(json.dumps(items, ensure_ascii=False, separators=(",", ":")))
+    build_ledger(out, ledger_rows, {path.relative_to(ROOT).as_posix(): "r/" + url_for(path) for path in paths})
     build_screens(ROOT, out, items, ledger_rows, SOURCE, url_for)
     method = ROOT / "methodology" / "README.md"
     summary = subprocess.run(["pandoc", "-f", "gfm-raw_html", "-t", "html5"],

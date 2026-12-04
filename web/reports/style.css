@@ -57,3 +57,17 @@ pre {padding:12px;background:#e9ece5}
 .screen summary {cursor:pointer}
 .screen details[open] {max-width:36em}
 .reader nav {flex-wrap:wrap;gap:12px}
+.ledger-views {display:flex;gap:1.3rem;border-bottom:1px solid var(--line)}
+.ledger-views a {padding:.5rem 0;text-decoration:none}
+.ledger-views [aria-current] {border-bottom:3px solid var(--accent);font-weight:bold}
+.decisions {list-style:none;padding:0}
+.decisions li {border-top:1px solid var(--line);padding:.8rem 0}
+.decisions summary {cursor:pointer}
+.decisions summary small,.judgment {margin-inline-end:.6rem}
+.judgment {color:var(--accent);font-weight:700}
+.thesis {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+details[open] .thesis {white-space:normal}
+.decision-detail {padding:.1rem 1rem .7rem;border-left:2px solid var(--accent);margin-top:.75rem}
+.decision-detail dt {font-weight:bold}
+.decision-detail dd {margin:0 0 .6rem}
+@media(max-width:600px){.bar{flex-wrap:wrap;gap:.4rem}.bar nav{flex-wrap:wrap}}

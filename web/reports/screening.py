@@ -15,7 +15,7 @@ def company_url(name):
 
 
 def page(title, body, section):
-    links = [("./", "리포트"), ("kospi200.html", "스크리닝"), ("methodology.html", "방법론")]
+    links = [("./", "리포트"), ("kospi200.html", "스크리닝"), ("ledger.html", "판단원장"), ("methodology.html", "방법론")]
     nav = " ".join(f'<a href="{url}"' + (' aria-current="page"' if label == section else '') +
                    f'>{label}</a>' for url, label in links)
     return (f'<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" '
