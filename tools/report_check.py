@@ -195,7 +195,7 @@ def check_skill_sections(c: Checker, text: str, skill: str):
         (c.ok if found else c.fail)("'## 부록: 팩트시트' 절" + ("" if found else "이 없습니다(fact_sheet.py 출력 전체)."))
 
 
-def check_team_dir(c: Checker, report_path: str):
+def check_team_dir(c: Checker, report_path: str, require_stock_plan=False):
     folder = os.path.dirname(os.path.abspath(report_path))
     for name in TEAM_VIEWS:
         path = os.path.join(folder, name)
@@ -210,7 +210,7 @@ def check_team_dir(c: Checker, report_path: str):
         else:
             c.ok(f"{name}: 관점 판단 {views[-1]}")
     check_debate(c, report_path, folder)
-    check_plan(c, report_path, folder)
+    check_plan(c, report_path, folder, require_stock_plan)
     (c.ok if os.path.exists(os.path.join(folder, "README.md")) else c.warn)(
         "README.md(프레임 개요)" + ("" if os.path.exists(os.path.join(folder, "README.md")) else " 가 없습니다."))
 
@@ -291,14 +291,14 @@ def _plan_lines(text: str) -> list:
     return [line.strip() for _, line in _outside_code(text) if pp._PLAN_RE.search(line)]
 
 
-def check_plan(c: Checker, report_path: str, folder: str):
+def check_plan(c: Checker, report_path: str, folder: str, require_stock_plan=False):
     """최종보고서의 **실행 계획** 줄이 판독되고, 06 파일의 최종(마지막) 실행 계획 줄과 같은지."""
     with open(report_path, encoding="utf-8") as f:
         text = _norm(f.read())
     debate = os.path.join(folder, "06-리스크토론-비중.md")
     lines = _plan_lines(text)
     if not os.path.exists(debate):
-        (c.warn if not lines else c.fail)(
+        (c.fail if require_stock_plan or lines else c.warn)(
             "06-리스크토론-비중.md 가 없습니다(7.5단계 리스크 토론 이전 형식)." if not lines else
             "최종보고서에 **실행 계획** 줄이 있는데 06-리스크토론-비중.md 가 없습니다.")
         return
@@ -310,6 +310,9 @@ def check_plan(c: Checker, report_path: str, folder: str):
     except dl.NoDataError as e:
         c.fail(f"최종보고서 실행 계획 줄: {e}")
         return
+    if require_stock_plan and plan.get("배분기준") != pp.SPLIT_BASIS:
+        c.fail("신규 보고서는 종목 매수계획 내 배분을 사용해야 합니다.")
+        return
     with open(debate, encoding="utf-8") as f:
         d_lines = _plan_lines(_norm(f.read()))
     if not d_lines:
@@ -318,7 +321,8 @@ def check_plan(c: Checker, report_path: str, folder: str):
         c.fail("최종보고서와 06-리스크토론-비중.md(마지막 줄)의 실행 계획이 다릅니다.")
     else:
         buys = ", ".join(f"{t['가격']:,.0f}@{t['비중']:g}%" for t in plan["분할매수"]) or "-"
-        c.ok(f"실행 계획: 비중 상한 {plan['비중상한']:g}% · 분할 매수 {buys} (06 과 일치)")
+        basis = plan.get("배분기준") or f"기존 비중 상한 {plan['비중상한']:g}%"
+        c.ok(f"실행 계획: {basis} · 분할 매수 {buys} (06 과 일치)")
 
 
 def _view_verdicts(path: str) -> list:
@@ -679,7 +683,7 @@ def check_hold_reason(c: Checker, text: str, margin, strict: bool, name: str = "
         c.ok(f"{t}관망 사유: {reason}")
 
 
-def check(path: str, skill: str = "", ledger_path=None) -> Checker:
+def check(path: str, skill: str = "", ledger_path=None, require_stock_plan=False) -> Checker:
     with open(path, encoding="utf-8") as f:
         text = _norm(f.read())
     c = Checker()
@@ -689,7 +693,7 @@ def check(path: str, skill: str = "", ledger_path=None) -> Checker:
     check_label(c, text, skill)
     check_skill_sections(c, text, skill)
     if skill == "investment-team":
-        check_team_dir(c, path)
+        check_team_dir(c, path, require_stock_plan)
     if skill in SKILLS:
         check_decision_rules(c, text, path, skill, dl.LEDGER if ledger_path is None else ledger_path)
     check_style(c, text)
@@ -700,11 +704,12 @@ def main():
     p = argparse.ArgumentParser(description="보고서 형식 검사(출고 전).")
     p.add_argument("report", help="보고서 경로")
     p.add_argument("--skill", default="", choices=("",) + SKILLS, help="기본: 실행 정보의 스킬 줄")
+    p.add_argument("--require-stock-plan", action="store_true", help="신규 팀 보고서의 종목 내 배분 형식 검사")
     a = p.parse_args()
     if not os.path.exists(a.report):
         print(f"NO_DATA: 파일이 없습니다: {a.report}")
         sys.exit(EXIT_NO_DATA)
-    c = check(a.report, a.skill)
+    c = check(a.report, a.skill, require_stock_plan=a.require_stock_plan)
     fails = sum(1 for m, _ in c.items if m == "❌")
     warns = sum(1 for m, _ in c.items if m == "⚠️")
     print(f"{'FAIL' if c.failed else 'PASS'}: {a.report} — ❌ {fails} / ⚠️ {warns}")

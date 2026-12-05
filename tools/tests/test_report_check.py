@@ -185,6 +185,19 @@ class ReportCheckTest(_Base):
         self.assertTrue(any("(알리바바): 회피" in m for m in oks))
         self.assertFalse(c.failed, c.items)
 
+    def test_stock_plan_matches_debate(self):
+        self.team()
+        plan = (PLAN.replace("비중 상한 5%", "종목 매수계획 내 배분")
+                .replace("1.5%", "30%").replace("원 2%", "원 40%"))
+        self.debate(final_line=plan)
+        c = rc.check(self.write("최종보고서.md", final_report(plan=plan)))
+        self.assertFalse(c.failed, c.items)
+        self.assertTrue(any("종목 매수계획 내 배분" in m for _, m in c.items))
+        self.debate(final_line=PLAN)
+        legacy = self.write("최종보고서.md", final_report(plan=PLAN))
+        self.assertTrue(rc.check(legacy, require_stock_plan=True).failed)
+        self.assertFalse(rc.check(legacy).failed)
+
     def test_plan_line_missing_mismatched_or_malformed(self):
         self.team()
         # 06 없음 + 실행 계획 없음 → 7.5단계 이전 형식(경고)

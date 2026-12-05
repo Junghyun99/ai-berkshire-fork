@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""실행 계획 기준선 — 판단(매수/관망/회피)·확신도·내재가치에서 비중 상한과 분할 매수 가격대를 규칙으로 계산한다. stdlib만.
+"""실행 계획 기준선 — 판단(매수/관망/회피)·확신도·내재가치에서 종목 내 차수별 배분과 분할 매수 가격대를 규칙으로 계산한다. stdlib만.
 
 리스크 토론(investment-team 7.5단계)의 출발점이다. 세 성향(공격·보수·중립)이 숫자를 지어내지 않고 이 기준선을
 '얼마나 올리고 내릴지'만 다투게 한다. 규칙 자체는 관점(가치투자 관행)이며, 바꾸려면 인자로 바꾸고 이유를 쓴다.
 
 설계 출처: TradingAgents(github.com/TauricResearch/TradingAgents, Apache 2.0)의 Trader 거래안
   → Aggressive/Conservative/Neutral 리스크 토론 → Portfolio Manager 최종 결정 흐름.
-  원본은 단기 매매 등급(Buy~Sell)을 내지만, 여기서는 가치투자 실행 계획(비중 상한·분할 매수·축소 조건)을 낸다.
+  원본은 단기 매매 등급(Buy~Sell)을 내지만, 여기서는 가치투자 실행 계획(차수별 배분·분할 매수·축소 조건)을 낸다.
 
 기본 규칙(관점, 인자로 변경 가능):
-  - 비중 상한 = 최대 비중(--max-weight, 기본 10%) × 확신도 계수(★1 0 / ★2 0.25 / ★3 0.5 / ★4 0.75 / ★5 1.0).
-    판단이 회피면 0.
+  - 차수별 비율의 분모는 해당 종목의 총매수 계획이다. 회피 또는 확신도 ★1이면 매수 계획을 비운다.
   - 요구 안전마진 M = clip(10% + max(U_v, U_e) + L, 15%, 45%) — 종목별(tools/mos_inputs.py).
     U_v 는 라벨 내재가치 범위에서, U_e(이익 변동)·L(재무 위험)은 mos_inputs.py calc 결과를 --u-e·--l 로 넣는다.
     분할 매수 가격대 = 내재가치 중앙값 × (1 − 안전마진), 안전마진은 M −10 / M / M +10 %p, 배분 30/30/40%(--split).
@@ -31,7 +30,6 @@
     python3 tools/position_plan.py --from-report reports/삼성전자/20261120-최종보고서.md --ticker 005930
     python3 tools/position_plan.py --from-report {보고서} --ticker MSFT --price 531.33   # 보고서 기준가로 계산, 범위는 조회
     python3 tools/position_plan.py --verdict 매수 --conviction 4 --iv-low 180000 --iv-high 220000 --price 150000
-    python3 tools/position_plan.py ... --current-weight 7 --json      # 보유 중이면 현재 비중, 기계용 JSON
     python3 tools/position_plan.py --parse reports/삼성전자/20261120-최종보고서.md # 보고서의 **실행 계획** 줄 판독(자동매매 연동용)
 
 종료 코드: 0 정상 / 3 입력 판독 불가(라벨 줄·실행 계획 줄 없음) / 4 시세 조회 장애
@@ -39,6 +37,7 @@
 """
 import argparse
 import json
+import math
 import re
 import sys
 import unicodedata
@@ -48,7 +47,7 @@ from _us_common import NoDataError, UnavailableError, run
 import decision_ledger as dl
 import mos_inputs as mi
 
-CONVICTION_FACTOR = {1: 0.0, 2: 0.25, 3: 0.5, 4: 0.75, 5: 1.0}
+SPLIT_BASIS = "종목 매수계획 내 배분"
 _PLAN_RE = re.compile(r"\*\*\s*실행 계획\s*\*\*\s*[:：]")
 _TRANCHE_RE = re.compile(r"([\d,]+(?:\.\d+)?)\s*[^\d%/(]*?\s+(\d+(?:\.\d+)?)\s*%")
 
@@ -92,11 +91,11 @@ def fetch_ranges(symbol: str) -> dict:
 
 
 def build_plan(verdict: str, conviction: int, iv_low: float, iv_high: float, price=None, currency="KRW",
-               max_weight=10.0, mos=None, split=(30, 30, 40), stop_premium=15.0, trim_premium=30.0,
-               current_weight=None, ranges=None, u_e=None, l_pen=None) -> dict:
+               mos=None, split=(30, 30, 40), stop_premium=15.0, trim_premium=30.0,
+               ranges=None, u_e=None, l_pen=None) -> dict:
     if verdict not in dl.VERDICTS:
         raise SystemExit(f"❌ 판단은 매수/관망/회피 중 하나: {verdict}")
-    if conviction not in CONVICTION_FACTOR:
+    if conviction not in range(1, 6):
         raise SystemExit(f"❌ 확신도는 1~5: {conviction}")
     req = None
     if mos is None:
@@ -109,28 +108,27 @@ def build_plan(verdict: str, conviction: int, iv_low: float, iv_high: float, pri
             mos = (0, 0, 0)  # 내재가치 오류는 아래에서 NoDataError
     if len(mos) != len(split):
         raise SystemExit("❌ --mos 와 --split 의 개수가 같아야 합니다.")
-    if abs(sum(split) - 100) > 1e-6:
-        raise SystemExit(f"❌ --split 합계가 100이 아닙니다: {sum(split)}")
+    if not all(math.isfinite(s) and s > 0 for s in split) or not math.isclose(sum(split), 100):
+        raise SystemExit(f"❌ --split 각 값은 양수이고 합계는 100이어야 합니다: {sum(split)}")
     if trim_premium <= stop_premium:
         raise SystemExit("❌ --trim-premium 은 --stop-premium 보다 커야 합니다(추가 축소선이 금지선 위).")
     if not iv_low or not iv_high or iv_low <= 0 or iv_high < iv_low:
         raise NoDataError("내재가치 범위가 없거나 잘못됐습니다(하단 ≤ 상단, 양수). 내재가치 없이 가격대를 만들지 않습니다.")
     mid = (iv_low + iv_high) / 2
-    cap = 0.0 if verdict == "회피" else max_weight * CONVICTION_FACTOR[conviction]
-    tranches = [{"안전마진": m, "가격": round_price(mid * (1 - m / 100)), "비중": round(cap * s / 100, 2)}
-                for m, s in zip(mos, split)] if cap else []
+    tranches = [{"안전마진": m, "가격": round_price(mid * (1 - m / 100)), "비중": s}
+                for m, s in zip(mos, split)] if verdict != "회피" and conviction > 1 else []
     stop = round_price(iv_high * (1 + stop_premium / 100))
     trim = round_price(iv_high * (1 + trim_premium / 100))
     plan = {"판단": verdict, "확신도": conviction, "통화": currency, "내재가치하단": iv_low, "내재가치상단": iv_high,
-            "내재가치중앙": mid, "비중상한": round(cap, 2), "분할매수": tranches,
+            "내재가치중앙": mid, "배분기준": SPLIT_BASIS, "분할매수": tranches,
             "신규매수금지가": stop, "축소": [{"가격": stop, "규모": "1/3"}, {"가격": trim, "규모": "추가"}],
             "요구안전마진": req, "U_v": mi.u_v_from(iv_low, iv_high) if req is not None else None,
             "U_e": u_e, "L": l_pen,
-            "현재가": price, "현재안전마진": None, "현재상태": "", "보유조정": "", "가격범위": ranges, "경고": []}
+            "현재가": price, "현재안전마진": None, "현재상태": "", "가격범위": ranges, "경고": []}
     warn = plan["경고"]
     if price:
         plan["현재안전마진"] = round((1 - price / mid) * 100, 1)
-    if verdict == "회피" or not cap:
+    if not tranches:
         plan["현재상태"] = "신규 매수 없음(회피)" if verdict == "회피" else "신규 매수 없음(확신도 ★1)"
     elif price is None:
         plan["현재상태"] = "현재가 미확인"
@@ -152,14 +150,6 @@ def build_plan(verdict: str, conviction: int, iv_low: float, iv_high: float, pri
     if price and price >= stop:
         plan["현재상태"] += " · 현재가가 신규 매수 금지 구간"
         warn.append(f"현재가({fmt_price(price, currency)})는 신규 매수 금지선 {fmt_price(stop, currency)} 이상이다.")
-    if not current_weight:
-        warn.append("보유 비중이 없거나 미제공이라 축소 규칙은 지금 실행할 것이 없다(보유 시에만 적용). "
-                    "지금 작동하는 규칙은 신규 매수 금지선이다.")
-    else:
-        if current_weight > cap:
-            plan["보유조정"] = f"현재 비중 {current_weight:g}%가 상한 {cap:g}%를 넘는다 — 초과분 {current_weight - cap:g}%p 정상화 검토"
-        else:
-            plan["보유조정"] = f"현재 비중 {current_weight:g}% ≤ 상한 {cap:g}% — 추가 여력 {cap - current_weight:g}%p"
     _annotate_reach(plan)
     return plan
 
@@ -187,9 +177,9 @@ def _annotate_reach(plan: dict) -> None:
 def plan_line(plan: dict) -> str:
     """보고서에 넣는 고정 형식 줄(--parse 와 report_check 가 읽는다)."""
     c = plan["통화"]
-    buys = " / ".join(f"{fmt_price(t['가격'], c)} {t['비중']:g}%" for t in plan["분할매수"]) or "-"
+    buys = " / ".join(f"{fmt_price(t['가격'], c)} {t['비중']}%" for t in plan["분할매수"]) or "-"
     stop, trim = plan["축소"][0]["가격"], plan["축소"][1]["가격"]
-    return (f"**실행 계획**: 비중 상한 {plan['비중상한']:g}% | **분할 매수**: {buys} | "
+    return (f"**실행 계획**: {SPLIT_BASIS} | **분할 매수**: {buys} | "
             f"**축소 검토**: {fmt_price(stop, c)} 이상 신규 매수 금지, 보유 시 {fmt_price(stop, c)} 이상 1/3·"
             f"{fmt_price(trim, c)} 이상 추가 축소, 반증 조건 발생 시 가격과 무관하게 즉시 | "
             f"**현재 상태**: {plan['현재상태']} | **불확실성 반영**: 안전마진")
@@ -202,7 +192,7 @@ def render(plan: dict) -> str:
              f"{fmt_price(plan['내재가치상단'], c)} (중앙 {fmt_price(round_price(plan['내재가치중앙']), c)})",
              f"- 현재가 {fmt_price(plan['현재가'], c) if plan['현재가'] else '미확인'}"
              + (f" · 중앙값 대비 안전마진 {plan['현재안전마진']:+.1f}%" if plan["현재안전마진"] is not None else ""),
-             f"- 비중 상한 {plan['비중상한']:g}% (최대 비중 × 확신도 계수)"]
+             f"- 배분 기준: {SPLIT_BASIS}"]
     if plan["요구안전마진"] is not None:
         lines.append(f"- 요구 안전마진: 10 + max(U_v {plan['U_v']:g}, U_e {plan['U_e']:g}) + L {plan['L']:g} = "
                      f"{plan['요구안전마진']:g}% → 분할 매수 " + "/".join(f"{t['안전마진']:g}" for t in plan["분할매수"]) + "%")
@@ -213,7 +203,7 @@ def render(plan: dict) -> str:
                      f"({rng['3년최저일']}) — Yahoo 일봉 저가")
     lines.append("")
     if plan["분할매수"]:
-        lines += ["| 차수 | 안전마진 | 가격 | 비중 | 현재가 대비 | 가격 범위 대비 |", "|---|---|---|---|---|---|"]
+        lines += ["| 차수 | 안전마진 | 가격 | 종목 내 배분 | 현재가 대비 | 가격 범위 대비 |", "|---|---|---|---|---|---|"]
         for i, t in enumerate(plan["분할매수"], 1):
             gap = f"{t['현재가대비']:+.1f}%" if t["현재가대비"] is not None else "-"
             lines.append(f"| {i}차 | {t['안전마진']:g}% | {fmt_price(t['가격'], c)} | {t['비중']:g}% | {gap} | "
@@ -223,8 +213,6 @@ def render(plan: dict) -> str:
     lines += [f"- 신규 매수 금지: {fmt_price(stop, c)} 이상(내재가치 상단 프리미엄)",
               f"- 축소(보유 시): {fmt_price(stop, c)} 이상 1/3 · {fmt_price(trim, c)} 이상 추가 · 반증 조건 발생 시 가격과 무관하게 즉시",
               f"- 현재 상태: {plan['현재상태']}"]
-    if plan["보유조정"]:
-        lines.append(f"- 보유 조정: {plan['보유조정']}")
     if plan["경고"]:
         lines += [""] + [f"> ⚠️ {w}" for w in plan["경고"]]
     lines += ["", plan_line(plan), "",
@@ -251,31 +239,38 @@ def parse_plan(text: str) -> dict:
     if len({json.dumps(r, ensure_ascii=False, sort_keys=True) for r in rows}) > 1:
         raise NoDataError("**실행 계획** 줄이 서로 다르게 여러 번 나옵니다 — 어느 것이 최종인지 알 수 없습니다.")
     row = rows[0]
-    cap = re.search(r"(\d+(?:\.\d+)?)\s*%", row.get("실행 계획", ""))
-    if not cap:
+    basis = row.get("실행 계획", "")
+    cap = re.search(r"(\d+(?:\.\d+)?)\s*%", basis) if basis != SPLIT_BASIS else None
+    if basis != SPLIT_BASIS and not cap:
         raise NoDataError(f"비중 상한을 읽을 수 없습니다: '{row.get('실행 계획', '')}'")
+    if basis == SPLIT_BASIS and not row.get("분할 매수"):
+        raise NoDataError("분할 매수 항목 또는 '-'가 필요합니다.")
     tranches = []
     for part in (row.get("분할 매수", "") or "").split("/"):
         part = part.strip()
-        m = _TRANCHE_RE.search(part)
+        m = _TRANCHE_RE.match(part) if basis == SPLIT_BASIS else _TRANCHE_RE.search(part)
         if m:
             rest = part[m.end():].strip()
             cond = rest[1:-1].strip() if rest.startswith("(") and rest.endswith(")") else rest
             tranches.append({"가격": float(m.group(1).replace(",", "")), "비중": float(m.group(2)), "조건": cond})
-        elif part not in ("", "-"):
+        elif part not in ("", "-") or (basis == SPLIT_BASIS and row["분할 매수"] != "-"):
             raise NoDataError(f"분할 매수 항목을 읽을 수 없습니다: '{part}' (형식: 가격 비중% (조건))")
-    if float(cap.group(1)) > 0 and not tranches:
+    if cap and float(cap.group(1)) > 0 and not tranches:
         raise NoDataError("비중 상한이 0보다 큰데 분할 매수 가격대가 없습니다.")
     total = sum(t["비중"] for t in tranches)
-    if total > float(cap.group(1)) + 0.01:
+    if basis == SPLIT_BASIS and tranches:
+        if not math.isclose(total, 100) or any(t["비중"] <= 0 for t in tranches):
+            raise NoDataError("종목 내 배분은 차수별 양수이며 합계는 100%여야 합니다.")
+    if cap and total > float(cap.group(1)) + 0.01:
         raise NoDataError(f"분할 매수 비중 합계 {total:g}% 가 비중 상한 {cap.group(1)}% 를 넘습니다.")
-    return {"비중상한": float(cap.group(1)), "분할매수": tranches,
+    weight_basis = {"비중상한": float(cap.group(1))} if cap else {"배분기준": SPLIT_BASIS}
+    return {**weight_basis, "분할매수": tranches,
             "축소검토": row.get("축소 검토", ""), "현재상태": row.get("현재 상태", ""),
             "불확실성반영": row.get("불확실성 반영", "")}
 
 
 def main():
-    p = argparse.ArgumentParser(description="실행 계획 기준선(비중 상한·분할 매수·신규 매수 금지·축소).")
+    p = argparse.ArgumentParser(description="실행 계획 기준선(차수별 배분·분할 매수·신규 매수 금지·축소).")
     p.add_argument("--from-report", default="", help="결론 라벨 줄에서 판단·확신도·내재가치를 읽음")
     p.add_argument("--name", default="", help="다중 회사 보고서의 **종목** 값")
     p.add_argument("--ticker", default="", help="현재가·가격 범위 조회(global_stock_data 규칙)")
@@ -285,14 +280,12 @@ def main():
     p.add_argument("--conviction", type=int, default=None)
     p.add_argument("--iv-low", type=float, default=None)
     p.add_argument("--iv-high", type=float, default=None)
-    p.add_argument("--max-weight", type=float, default=10.0, help="확신도 ★5일 때 비중 상한(%%, 기본 10)")
     p.add_argument("--u-e", type=float, default=None, help="이익 변동 U_e(%%) — tools/mos_inputs.py calc 결과")
     p.add_argument("--l", dest="l_pen", type=float, default=None, help="재무 위험 L(0/5/10) — mos_inputs.py calc 결과")
     p.add_argument("--mos", default="", help="분할 매수 안전마진 직접 지정(%%, 쉼표) — 가정 점검용, 보고서 기준선 아님")
     p.add_argument("--split", default="30,30,40", help="차수별 배분(%%, 합 100)")
     p.add_argument("--stop-premium", type=float, default=15.0, help="신규 매수 금지·1차 축소: 내재가치 상단 대비(%%)")
     p.add_argument("--trim-premium", type=float, default=30.0, help="추가 축소: 내재가치 상단 대비(%%)")
-    p.add_argument("--current-weight", type=float, default=None, help="현재 보유 비중(%%)")
     p.add_argument("--json", action="store_true")
     p.add_argument("--parse", default="", help="보고서의 **실행 계획** 줄을 판독해 JSON으로 출력")
     a = p.parse_args()
@@ -325,8 +318,8 @@ def main():
         price = live if price is None else price
         currency = currency or cur
     plan = build_plan(verdict, int(conviction), float(low or 0), float(high or 0), price, currency or "KRW",
-                      a.max_weight, _pcts(a.mos, "--mos") if a.mos else None, _pcts(a.split, "--split"),
-                      a.stop_premium, a.trim_premium, a.current_weight, ranges, a.u_e, a.l_pen)
+                      _pcts(a.mos, "--mos") if a.mos else None, _pcts(a.split, "--split"),
+                      a.stop_premium, a.trim_premium, ranges, a.u_e, a.l_pen)
     if a.json:
         print(json.dumps(dict(plan, 실행계획줄=plan_line(plan)), ensure_ascii=False, indent=2))
     else:
